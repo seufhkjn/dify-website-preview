@@ -1,0 +1,305 @@
+/* Product Capabilities: responsive layouts from Figma. */
+.capability-categories, .capability-image-box { display: none; }
+.capability-content { display: flex; flex-direction: column; gap: var(--space-xxl); }
+.capability-panel { min-width:0; }
+.capability-box-chrome, .capability-shared-canvas { display:none; }
+@media (min-width: 768px) {
+  .product-capabilities {
+    --capability-image-l:600px;
+    --capability-radius-m:12px;
+    --capability-gap-l:48px;
+    --capability-zoom-duration:1000ms;
+    --capability-pan-duration:400ms;
+    --capability-expand-duration:1000ms;
+  }
+  .product-capabilities > .container { gap: var(--capability-gap-l); }
+  .capability-accent { color: var(--unbound-capability-title); }
+  .capability-categories { display: flex; align-items: center; gap: 18px; align-self: flex-start; }
+  .capability-button, .capability-divider {
+    padding: 0; border: 0; background: none; font: 500 24px/24px "Söhne", Arial, sans-serif;
+    letter-spacing: -.024em; white-space: nowrap;
+  }
+  .capability-button { color: var(--color-text-primary); cursor: pointer; }
+  .capability-button[aria-pressed="true"] { color: var(--color-text-high-light); }
+  .capability-button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 5px; border-radius: 2px; }
+  .capability-divider { position: relative; flex: 0 0 0; width: 0; height: 28px; }
+  .capability-divider::before { content: ""; position: absolute; left: -.5px; top: 0; width: 1px; height: 28px; background: var(--color-text-tertiary); }
+  /* The tallest resting pair stabilizes rotation. A hovered 600px box
+     naturally grows this shared row and pushes subsequent sections down. */
+  .capability-content { display: grid; height:var(--capability-row-height, auto); }
+  .capability-panel { grid-area: 1 / 1; display: flex; align-items: flex-start; gap: var(--capability-gap-l); }
+  .capability-panel:not(.is-active) { display: flex; visibility: hidden; pointer-events: none; }
+  .capability-category { display: none; }
+  .capability-image-box {
+    display:block; flex:0 0 var(--capability-image-l); width:var(--capability-image-l);
+    --capability-image-inset:1px;
+    visibility:hidden;
+    height:var(--capability-rest-height);
+    transition: height var(--capability-expand-duration) ease-in-out;
+    border:1px solid var(--color-border-strong); border-radius:var(--capability-radius-m); overflow:hidden;
+  }
+  .capability-image-viewport { width:100%; height:100%; overflow:hidden; }
+  .capability-panel.is-image-active .capability-image-box { visibility: visible; }
+  .capability-image-box, .capability-image-box img { cursor: zoom-in; }
+  .capability-image-box img {
+    display: block; width: 100%; height: 100%; object-fit: cover;
+    object-position: var(--capability-origin-x, 50%) var(--capability-origin-y, 50%);
+    transform-origin: var(--capability-origin-x, 50%) var(--capability-origin-y, 50%);
+    transition: transform var(--capability-zoom-duration) ease-in-out;
+  }
+  .capability-copy { flex: 1 1 0; min-width: 0; gap: 20px; }
+  .capability-heading { font-size: 28px; line-height: 28px; }
+  .capability-action { color: var(--color-text-high-light); }
+}
+@media (min-width: 1024px) and (hover: hover) {
+  .capability-image-box.is-expanded { height: var(--capability-image-l); }
+  .capability-image-box.is-zoomed img { transform: scale(1.5); }
+  .capability-image-box.is-panning img {
+    transition: transform var(--capability-zoom-duration) ease-in-out,
+      transform-origin var(--capability-pan-duration) ease,
+      object-position var(--capability-pan-duration) ease;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .capability-image-box { transition: none; }
+  .capability-image-box img, .capability-image-box.is-panning img { transition: none; }
+  .capability-image-box.is-zoomed img { transform: none; }
+}
+
+/* Reserve text geometry; reveal body and CTA after the heading, without opacity changes. */
+@keyframes capability-copy-reveal {
+  from { visibility: hidden; }
+  to { visibility: visible; }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .capability-panel.is-copy-entering .capability-copy > .text-body-m {
+    animation: capability-copy-reveal 1ms step-end 120ms backwards;
+  }
+  .capability-panel.is-copy-entering .capability-action {
+    animation: capability-copy-reveal 1ms step-end 240ms backwards;
+  }
+}
+
+/* Laptop: Figma 211:10059; Desktop retains its current section spacing. */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .product-capabilities { padding-block: 64px 96px; }
+}
+
+/* Shared image frame decoration. Interaction follows the active layout. */
+@media (min-width: 0px) {
+  .capability-image-box {
+    --capability-image-inset:4px;
+    position:relative;
+    border:0;
+    border-radius:0;
+    padding:4px;
+    overflow:visible;
+  }
+  .capability-image-viewport { border-radius:4px; }
+  .capability-box-chrome { display:block; position:absolute; inset:0; pointer-events:none; }
+  .capability-box-chrome::before {
+    content:""; position:absolute; inset:-.5px;
+    border:1px dashed var(--color-border-strong);
+  }
+  .capability-marker { position:absolute; display:block; background-repeat:no-repeat; }
+  .capability-marker--left, .capability-marker--right {
+    width:4px; height:16px; top:50%; transform:translateY(-50%);
+    background-image:url("assets/homepage/capabilities/frame/side.svg");
+  }
+  .capability-marker--left { left:-2px; }
+  .capability-marker--right { right:-2px; }
+  .capability-marker--top, .capability-marker--bottom {
+    width:4px; height:16px; left:50%;
+    transform:translate(-50%,-50%) rotate(-90deg);
+    background-image:url("assets/homepage/capabilities/frame/top.svg");
+  }
+  .capability-marker--top { top:0; }
+  .capability-marker--bottom { top:100%; }
+  .capability-marker--left-top, .capability-marker--left-bottom,
+  .capability-marker--right-top, .capability-marker--right-bottom { width:12px; height:12px; }
+  .capability-marker--left-top, .capability-marker--left-bottom {
+    left:-2px; background-image:url("assets/homepage/capabilities/frame/corner-left.svg");
+  }
+  .capability-marker--right-top, .capability-marker--right-bottom {
+    right:-2px; background-image:url("assets/homepage/capabilities/frame/corner-right.svg");
+  }
+  .capability-marker--left-top { top:-2px; }
+  .capability-marker--left-bottom { bottom:-2px; transform:scaleY(-1); }
+  .capability-marker--right-top { top:-2px; transform:rotate(180deg) scaleY(-1); }
+  .capability-marker--right-bottom { bottom:-2px; transform:rotate(180deg); }
+}
+
+/* A single opaque frame changes height; only the image viewport fades. */
+@media (min-width: 1024px) {
+  .capability-content.has-shared-canvas { position:relative; }
+  .has-shared-canvas .capability-image-box > .capability-box-chrome { display:none; }
+  .has-shared-canvas .capability-panel.is-image-active .capability-image-box {
+    height:var(--capability-canvas-height, var(--capability-rest-height));
+    transition:none;
+  }
+  .capability-shared-canvas {
+    display:block; position:absolute; left:0; top:0;
+    width:var(--capability-image-l); pointer-events:none; z-index:1;
+    transition:height var(--capability-expand-duration) ease-in-out;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .capability-shared-canvas { transition:none; }
+}
+
+/* Shared Desktop and Laptop copy layout, synced with Figma 202:9846 / 211:10059. */
+@media (min-width: 1024px) {
+  .capability-copy { padding-top:48px; gap:20px; }
+  .capability-copy .capability-heading {
+    font-size:20px; line-height:24px; font-weight:400;
+    color:var(--color-text-primary);
+  }
+  .capability-copy > .text-body-m {
+    font-size:16px; line-height:19px; font-weight:400;
+    color:var(--color-text-secondary);
+  }
+}
+
+/* Tablet: Figma 229:1372. Text precedes a full-width image, with tap actions. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .product-capabilities { padding-block:48px; }
+  .product-capabilities > .container { max-width:1000px; padding-inline:48px; gap:48px; }
+  .product-capabilities .text-display-l { font-size:40px; line-height:42px; }
+  .capability-categories { width:100%; align-self:stretch; justify-content:space-between; gap:0; }
+  .capability-button { position:relative; font-size:20px; line-height:20px; touch-action:manipulation; }
+  .capability-button::before { content:""; position:absolute; inset:-10px -4px; }
+  .capability-panel { flex-direction:column; gap:48px; }
+  .capability-copy { order:0; flex:none; width:100%; padding:0; gap:16px; }
+  .capability-copy .capability-heading { font-size:18px; line-height:22px; font-weight:400; }
+  .capability-copy > .text-body-m { font-size:16px; line-height:19px; color:var(--color-text-secondary); }
+  .capability-image-box { order:1; flex:none; width:100%; height:auto; transition:none; }
+  .capability-image-viewport {
+    position:relative; height:auto;
+    aspect-ratio:var(--capability-native-width) / var(--capability-native-height);
+  }
+  .capability-image-viewport img { position:absolute; inset:0; -webkit-touch-callout:default; }
+  .capability-image-box, .capability-image-box img { cursor:pointer; }
+}
+.capability-image-open {
+  appearance:none; display:block; width:100%; padding:0; margin:0; border:0;
+  background:transparent; color:inherit; cursor:pointer; text-decoration:none;
+  -webkit-touch-callout:default; touch-action:manipulation;
+}
+.capability-image-open:focus-visible { outline:2px solid var(--color-focus); outline-offset:6px; }
+
+.capability-mobile-track { display:none; }
+.product-capabilities { scroll-margin-top:72px; }
+/* Mobile 235:1349: one full copy/image panel per swipe. */
+@media (max-width:767px) {
+  .product-capabilities { padding-block:32px; }
+  .product-capabilities > .container { max-width:1000px; padding-inline:32px; gap:24px; }
+  .product-capabilities .text-display-l { font-size:32px; line-height:33.6px; }
+  .capability-categories {
+    display:block; position:relative; flex:none; align-self:stretch;
+    width:calc(100% + 64px); height:53px; margin:-11px -32px;
+    overflow:hidden; touch-action:pan-y pinch-zoom;
+    -webkit-mask-image:linear-gradient(to right,transparent,#000 24px,#000 calc(100% - 24px),transparent);
+    mask-image:linear-gradient(to right,transparent,#000 24px,#000 calc(100% - 24px),transparent);
+  }
+  .capability-categories > .capability-button, .capability-divider { display:none; }
+  .capability-mobile-track { display:flex; position:absolute; left:32px; top:11px; height:31px; padding-bottom:8px; border-bottom:1px solid var(--color-text-primary); align-items:flex-end; gap:18px; width:max-content; }
+  .capability-mobile-button {
+    position:relative; flex:none; padding:0; border:0; background:none;
+    font:400 12px/14px "Söhne",Arial,sans-serif; letter-spacing:-.024em;
+    color:var(--color-text-primary); white-space:nowrap; cursor:pointer;
+  }
+  .capability-mobile-button[aria-pressed="true"] { font-size:18px; line-height:22px; color:var(--color-text-high-light); }
+  .capability-mobile-underline { position:absolute; left:0; bottom:-9px; width:100%; height:1px; background:url("assets/homepage/capabilities/frame/mobile-category-indicator.svg") center / 100% 100% no-repeat; pointer-events:none; }
+  .capability-mobile-button::before { content:""; position:absolute; left:-8px; right:-8px; height:44px; top:50%; transform:translateY(-50%); }
+  .capability-mobile-button:focus-visible { outline:2px solid var(--color-focus); outline-offset:3px; }
+  .capability-content {
+    display:grid; position:relative; width:calc(100% + 64px); margin-inline:-32px;
+    padding-inline:32px; height:var(--capability-row-height,auto); overflow:hidden;
+    touch-action:pan-y pinch-zoom;
+  }
+  .capability-panel { position:relative; grid-area:1/1; display:flex; flex-direction:column; align-items:stretch; gap:48px; }
+  .capability-panel:not(.is-active) { visibility:hidden; pointer-events:none; }
+  .capability-panel.is-sliding-out { visibility:visible; }
+  .capability-category { display:none; }
+  .capability-copy { order:0; flex:none; padding:0; gap:16px; }
+  .capability-copy .capability-heading { font-size:20px; line-height:20px; font-weight:500; }
+  .capability-copy > .text-body-m { font-size:12px; line-height:14px; font-weight:400; color:var(--color-text-primary); }
+  .capability-action { font-size:14px; line-height:17px; color:var(--color-text-high-light); }
+  .capability-image-box { display:block; position:absolute; left:0; top:var(--capability-mobile-copy-space); order:1; width:100%; height:var(--capability-mobile-rest-height); transition:none; }
+  .capability-image-open { height:100%; }
+  .capability-image-viewport { position:relative; width:100%; height:100%; overflow:hidden; aspect-ratio:auto; }
+  .capability-image-viewport img { position:absolute; inset:0; display:block; width:100%; max-width:none; height:100%; object-fit:cover; object-position:center; transform:none; -webkit-touch-callout:default; }
+  .capability-image-open { touch-action:pan-y pinch-zoom; }
+  /* Keep the full 1px stroke inside the frame at mobile pixel ratios. */
+  .capability-box-chrome::before { inset:0; box-sizing:border-box; }
+  .capability-marker--left, .capability-marker--right { width:2px; height:8px; background-image:url("assets/homepage/capabilities/frame/mobile-side.svg"); }
+  .capability-marker--top, .capability-marker--bottom { width:2px; height:8px; background-image:url("assets/homepage/capabilities/frame/mobile-top.svg"); }
+  .capability-marker--left { left:-1px; } .capability-marker--right { right:-1px; }
+  .capability-marker--left-top, .capability-marker--left-bottom, .capability-marker--right-top, .capability-marker--right-bottom { width:7px; height:7px; }
+  .capability-marker--left-top, .capability-marker--left-bottom { left:-1px; background-image:url("assets/homepage/capabilities/frame/mobile-corner-left.svg"); }
+  .capability-marker--right-top, .capability-marker--right-bottom { right:-1px; background-image:url("assets/homepage/capabilities/frame/mobile-corner-right.svg"); }
+  .capability-marker--left-top, .capability-marker--right-top { top:-1px; }
+  .capability-marker--left-bottom, .capability-marker--right-bottom { bottom:-1px; }
+}
+
+/* Mobile image inspection stays in the original canvas, with native panning. */
+@media (max-width:767px) {
+  .product-capabilities.has-mobile-image-expanded { overflow-anchor:none; }
+  .has-mobile-image-expanded .capability-content { touch-action:auto; overflow-anchor:none; overflow:visible; }
+  .is-mobile-copy-hidden .capability-copy { position:relative; z-index:0; pointer-events:none; }
+  .capability-image-box.is-mobile-image-expanded {
+    z-index:1; background:var(--color-bg-primary);
+    height:var(--capability-mobile-image-height);
+    margin-top:calc(var(--capability-inspection-rest-height) - var(--capability-mobile-image-height));
+  }
+  .is-mobile-image-expanded .capability-image-open { height:100%; touch-action:auto; cursor:grab; }
+  .is-mobile-image-expanded .capability-image-viewport {
+    height:100%; aspect-ratio:auto; overflow:auto; overscroll-behavior-x:contain;
+    touch-action:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch;
+  }
+  .is-mobile-image-expanded .capability-image-viewport::-webkit-scrollbar { display:none; }
+  .is-mobile-image-expanded .capability-image-viewport img {
+    position:relative; inset:auto; height:100%; width:auto; max-width:none; min-width:100%;
+    transform:none; object-fit:cover; touch-action:auto;
+  }
+}
+
+
+.capability-image-collapse { display:none; }
+@media (max-width:767px) {
+  .is-mobile-image-expanded.is-mobile-image-ready .capability-image-collapse {
+    display:flex; align-items:center; justify-content:center;
+    position:absolute; top:10px; right:10px; z-index:2;
+    width:36px; height:36px; padding:0; border:0; border-radius:50%;
+    background:color-mix(in srgb, var(--color-achromatic-white) 80%, transparent);
+    color:var(--color-text-primary); cursor:pointer; touch-action:manipulation;
+  }
+  .capability-image-collapse::before { content:""; position:absolute; inset:-4px; border-radius:50%; }
+  .capability-image-collapse > span { position:relative; display:block; width:14px; height:14px; }
+  .capability-image-collapse > span::before, .capability-image-collapse > span::after {
+    content:""; position:absolute; left:0; top:6px; width:14px; height:2px;
+    border-radius:1px; background:currentColor;
+  }
+  .capability-image-collapse > span::before { transform:rotate(45deg); }
+  .capability-image-collapse > span::after { transform:rotate(-45deg); }
+  .capability-image-collapse:focus-visible { outline:2px solid var(--color-focus); outline-offset:3px; }
+}
+
+/* Hide the close control immediately; keep the canvas/copy collapse animation. */
+@media (max-width:767px) {
+  .is-mobile-image-expanded.is-mobile-image-closing .capability-image-collapse { visibility:hidden; pointer-events:none; }
+}
+
+/* Preserve the visible image on close, then animate to the resting cover crop.
+   Native scroll-range clamping must not move the image during this animation. */
+@media (max-width:767px) {
+  .is-mobile-image-expanded.is-mobile-image-closing .capability-image-viewport {
+    overflow:hidden; scroll-behavior:auto; -webkit-overflow-scrolling:auto;
+  }
+  .is-mobile-image-expanded.is-mobile-image-closing .capability-image-viewport img {
+    position:absolute; inset:auto;
+    left:var(--capability-close-image-x); top:var(--capability-close-image-y);
+    width:var(--capability-close-image-width); height:var(--capability-close-image-height);
+    min-width:0; max-width:none; transform:none; object-fit:cover;
+  }
+}

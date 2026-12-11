@@ -1,0 +1,68 @@
+/* Figma Color Variables. Source IDs, names and alias relations: design/color-variable-audit.json. */
+:root {
+  --color-text-promotion: #F86F41; /* color/text/promotion — VariableID:423:2213 */
+  --color-blue-blue-600: #0033ff; /* color/blue/blue 600 */
+  --color-achromatic-black: #000000; /* color/achromatic/black */
+  --color-achromatic-white: #ffffff; /* color/achromatic/white */
+  --color-text-primary: var(--color-achromatic-black); /* color/text/primary */
+  --color-text-secondary: var(--color-achromatic-zinc-500); /* color/text/secondary */
+  --color-bg-secondary: var(--color-blue-blue-50); /* color/bg/secondary */
+  --color-bg-primary: var(--color-achromatic-white); /* color/bg/primary */
+  --color-blue-blue-300: #b8d6ff; /* color/blue/blue 300 */
+  --color-blue-blue-50: #f7faff; /* color/blue/blue 50 */
+  --color-border-default: var(--color-blue-blue-50); /* color/border/default */
+  --color-border-strong: var(--color-blue-blue-400); /* color/border/strong */
+  --color-fill-default: var(--color-achromatic-white); /* color/fill/default */
+  --color-text-high-light: var(--color-blue-blue-600); /* color/text/high light */
+  --color-fill-strong: var(--color-blue-blue-600); /* color/fill/strong */
+  --color-fill-glass: color-mix(in srgb, var(--color-achromatic-white) 50%, transparent); /* color/fill/glass */
+  --color-achromatic-zinc-25: #fbfbfb; /* color/achromatic/zinc 25 */
+  --color-achromatic-zinc-50: #f9f9f9; /* color/achromatic/zinc 50 */
+  --color-achromatic-zinc-100: #f3f3f3; /* color/achromatic/zinc 100 */
+  --color-achromatic-zinc-200: #ebebec; /* color/achromatic/zinc 200 */
+  --color-achromatic-zinc-300: #d4d4d6; /* color/achromatic/zinc 300 */
+  --color-achromatic-zinc-400: #97979b; /* color/achromatic/zinc 400 */
+  --color-achromatic-zinc-500: #65656b; /* color/achromatic/zinc 500 */
+  --color-achromatic-zinc-600: #3a3a40; /* color/achromatic/zinc 600 */
+  --color-achromatic-zinc-700: #313137; /* color/achromatic/zinc 700 */
+  --color-achromatic-zinc-800: #28282e; /* color/achromatic/zinc 800 */
+  --color-achromatic-zinc-900: #1e1e23; /* color/achromatic/zinc 900 */
+  --color-achromatic-zinc-950: #111115; /* color/achromatic/zinc 950 */
+  --color-text-on-strong: var(--color-achromatic-white); /* color/text/on-strong */
+  --color-blue-blue-900: #03009a; /* color/blue/blue 900 */
+  --color-fill-heavy: var(--color-blue-blue-900); /* color/fill/heavy */
+  --color-border-heavy: var(--color-achromatic-zinc-300); /* color/border/heavy */
+  --color-button-blue-default: var(--color-blue-blue-600); /* color/botton/blue-default */
+  --color-button-blue-hover: var(--color-blue-blue-500); /* color/botton/blue-hover */
+  --color-button-blue-click: var(--color-blue-blue-900); /* color/botton/blue-click */
+  --color-blue-blue-500: #3071ff; /* color/blue/blue 500 */
+  --color-button-zinc-default: var(--color-achromatic-white); /* color/botton/zinc-default */
+  --color-button-zinc-click: var(--color-achromatic-zinc-300); /* color/botton/zinc-click */
+  --color-blue-blue-400: #6ba3ff; /* color/blue/blue 400 */
+  --color-text-heavy: var(--color-blue-blue-900); /* color/text/heavy */
+  --color-button-touch: var(--color-achromatic-zinc-100); /* color/botton/touch */
+  --color-border-light: var(--color-achromatic-zinc-100); /* color/border/light */
+  --color-fill-light: var(--color-blue-blue-300); /* color/fill/light */
+  --color-fill-medium: var(--color-blue-blue-400); /* color/fill/medium */
+  --color-text-tertiary: var(--color-achromatic-zinc-300); /* color/text/tertiary */
+  --color-text-light: var(--color-blue-blue-400); /* color/text/light */
+  --external-colors-black: #010916; /* Remote Figma Colors/Black */
+  /* Unbound Figma paints and documented browser-only/legacy fallbacks. */
+  --unbound-page-white: #ffffff;
+  --unbound-capability-title: #000000;
+  --unbound-badge-star: #5c7dff; /* Figma unbound star paint; not substituted into existing artwork. */
+  --unbound-badge-export-detail: #65656b; /* Preserve the current exported grey badge details pending design binding. */
+  --unbound-shadow-color: #000000;
+  --unbound-legacy-border: #b9bece;
+  --unbound-legacy-selected: #f1ede9;
+  --unbound-legacy-nav-hover: #0029cc;
+  --unbound-legacy-language-border: #e7e9ee;
+  --unbound-legacy-language-muted: #687181;
+  --color-focus: var(--color-text-high-light);
+  --color-shadow-soft: color-mix(in srgb, var(--unbound-shadow-color) 6%, transparent);
+  --color-shadow-nav: color-mix(in srgb, var(--unbound-shadow-color) 10%, transparent);
+  --color-shadow-video: color-mix(in srgb, var(--unbound-shadow-color) 9%, transparent);
+  --color-transparent-white: color-mix(in srgb, var(--color-achromatic-white) 0%, transparent);
+}
+
+:root { --color-fill-gray: var(--color-achromatic-zinc-50); /* color/fill/gray */ }

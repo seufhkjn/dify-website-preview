@@ -1,0 +1,40 @@
+/* Label Link: EN/<viewport>/Label/M; shared across page sections. */
+.label-link {
+  appearance: none;
+  display: inline-flex;
+  align-items: baseline;
+  align-self: flex-start;
+  gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-high-light);
+  font-family: "Söhne", Arial, sans-serif;
+  font-synthesis: none;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 17px;
+  letter-spacing: -.024em;
+  white-space: normal;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.label-link-arrow {
+  display:inline-block;
+  flex:0 0 auto;
+  color:inherit;
+  transition: transform 180ms ease-out;
+}
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .label-link:hover .label-link-arrow { transform: translateX(3px); }
+}
+.label-link:active { color: var(--color-text-heavy); } /* color/text/heavy */
+.label-link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .label-link-arrow { transition: none; }
+  .label-link:hover .label-link-arrow { transform: none; }
+}

@@ -1,0 +1,57 @@
+.submenu-trigger { border: 0; background: transparent; font-family: inherit; color: inherit; cursor: pointer; }
+.submenu-trigger[aria-expanded="true"] { color: var(--color-text-high-light); }
+.products-menu { display:none; }
+@media (min-width: 1024px) {
+  .products-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    padding: 128px 64px;
+    overflow-y: auto;
+    background: var(--color-fill-glass);
+    -webkit-backdrop-filter: blur(44px);
+    backdrop-filter: blur(44px);
+    color: var(--color-text-primary);
+  }
+  .products-menu:not([hidden]) { display: block; }
+  .products-grid {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(4, auto);
+    grid-auto-flow: column;
+    gap: 24px 48px;
+    list-style: none;
+    padding: 0;
+  }
+  .product-item { align-self: start; min-width: 0; padding: 16px; border-radius: 12px; cursor: pointer; }
+  .product-item * { cursor: inherit; }
+  #products-menu .products-grid { grid-template-rows: repeat(4, auto); gap: 24px 48px; }
+  #products-menu .product-title { color: var(--external-colors-black); }
+  .product-item:hover, .product-item:focus-within {
+    background: var(--color-achromatic-white);
+    animation: nav-item-highlight 600ms linear both;
+  }
+  @keyframes nav-item-highlight {
+    0%, 33.333333% { background-color: var(--color-achromatic-white); }
+    100% { background-color: color-mix(in srgb, var(--color-achromatic-white) 70%, transparent); }
+  }
+  .products-grid--solutions { grid-template-rows: repeat(6, auto); }
+  .product-title { display: flex; gap: 8px; align-items: center; margin: 0; font-size: 28px; font-weight: 500; line-height: 28px; letter-spacing: -.024em; }
+  .product-title span, .product-description:not(:empty) { cursor: pointer; }
+  .product-title img { display: none; }
+  .product-description { width: fit-content; max-width: 100%; margin: 8px 0 0; color: var(--color-text-secondary); font-size: 20px; font-weight: 400; line-height: 24px; letter-spacing: -.024em; }
+  .product-description:empty { min-height: 24px; pointer-events: none; }
+}
+
+/* These two menus retain the external Colors/Black binding in the source design. */
+@media (min-width: 1024px) {
+  #solutions-menu .product-title, #company-menu .product-title { color: var(--external-colors-black); }
+  :is(#products-menu, #solutions-menu, #company-menu) .product-item:hover .product-title,
+  :is(#products-menu, #solutions-menu, #company-menu) .product-item:focus-within .product-title { color: var(--color-text-high-light); }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .product-item:hover, .product-item:focus-within { animation: none; background: color-mix(in srgb, var(--color-achromatic-white) 70%, transparent); }
+}
