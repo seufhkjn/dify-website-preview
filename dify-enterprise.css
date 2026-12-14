@@ -22,10 +22,11 @@
 .enterprise-stories > .container { position:relative; }
 .enterprise-stories-background { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:-1; }
 .stories-composite { display:block; width:100%; height:100%; object-fit:cover; }
-.enterprise-results { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
-.enterprise-result { display:flex; flex-direction:column; justify-content:space-between; min-height:200px; gap:24px; padding:24px; border:1px solid var(--color-border-default); border-radius:16px; background:var(--color-fill-glass); backdrop-filter:blur(7px); }
-.enterprise-result > div { display:flex; flex-direction:column; gap:24px; }
-.enterprise-result .text-body-s { color:var(--color-text-secondary); }
+.enterprise-results { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:8px; row-gap:48px; }
+.enterprise-result { position:relative; display:flex; flex-direction:column; min-width:0; gap:24px; padding:0; }
+.enterprise-result > div { display:flex; flex-direction:column; gap:8px; }
+.enterprise-result p { color:var(--color-text-primary); }
+.enterprise-result h3 { white-space:nowrap; }
 .enterprise-cta { position:relative; isolation:isolate; overflow:clip; }
 .enterprise-cta > .container { gap:24px; padding-bottom:128px; color:var(--color-text-on-strong); }
 .enterprise-cta .site-button { width:220px; }
@@ -57,4 +58,73 @@
   .enterprise-cta { min-height:355.5px; }
   .enterprise-cta > .container { text-align:center; align-items:center; }
   .enterprise-cta-background img { left:61%; height:145%; }
+}
+
+/* Security and Governance — desktop reference 581:8751. */
+.enterprise-capabilities { display:flex; flex-direction:column; }
+.enterprise-capability-row { display:grid; grid-template-columns:182px repeat(2,minmax(0,1fr)); gap:32px; padding-block:24px; border-top:1px solid var(--color-border-heavy); }
+.enterprise-capability-label { display:flex; align-items:flex-end; height:23px; color:var(--color-text-high-light); }
+@media (min-width:1024px) {
+  .enterprise-security .enterprise-section-header > p { max-width:800px; }
+}
+/* Mobile reference 583:3246; Tablet keeps its grouping with Tablet type roles. */
+@media (max-width:1023px) {
+  .enterprise-security { --unbound-security-divider:#dbdbe0; padding-block:48px; }
+  .enterprise-security > .container { gap:32px; }
+  .enterprise-security .enterprise-section-header { gap:16px; }
+  .enterprise-security .enterprise-section-header > p { max-width:800px; }
+  .enterprise-capabilities { gap:32px; }
+  .enterprise-capability-row { display:flex; flex-direction:column; gap:24px; padding-block:20px 0; border-color:var(--unbound-security-divider); }
+  .enterprise-capability-label { display:block; height:auto; }
+  .enterprise-capability-row .enterprise-copy { gap:10px; }
+  .enterprise-capability-row h3 { font-size:var(--text-heading-m-font-size); line-height:var(--text-heading-m-line-height); font-weight:var(--text-heading-m-font-weight); letter-spacing:var(--text-heading-m-letter-spacing); }
+  .enterprise-capability-row .enterprise-copy > p { font-size:var(--text-body-m-font-size); line-height:var(--text-body-m-line-height); font-weight:var(--text-body-m-font-weight); letter-spacing:var(--text-body-m-letter-spacing); }
+}
+
+/* Agent Lifecycle: shared ring, desktop row and small-screen column. */
+.enterprise-lifecycle-loop { display:contents; }
+.enterprise-lifecycle-ring { display:block; position:absolute; inset:0; border-radius:inherit; pointer-events:none; box-shadow:inset 0 0 0 4px var(--color-fill-default); }
+  .enterprise-lifecycle-ring svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+  .enterprise-lifecycle-highlight { stroke-dashoffset:var(--lifecycle-offset); animation:enterprise-lifecycle-orbit 24s linear infinite; }
+@media (min-width:1024px) {
+  .enterprise-lifecycle { background:var(--color-bg-secondary); }
+  .enterprise-lifecycle > .container { padding-inline:0; }
+  .enterprise-lifecycle .enterprise-section-header { margin-left:64px; width:calc(100% - 64px); }
+  .enterprise-lifecycle .enterprise-section-header > p { max-width:800px; }
+  .enterprise-lifecycle-content { display:flex; flex-direction:column; gap:48px; }
+  .enterprise-lifecycle-loop { position:relative; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:40px; padding:33px 64px; border-radius:24px; }
+  .enterprise-lifecycle-ring { inset-inline:max(-64px,calc((100% - 100vw) / 2 + 24px)); border-radius:9999px; }
+  .enterprise-lifecycle-govern { display:grid; grid-template-columns:max-content minmax(0,710px); gap:36px; padding-inline:64px; align-items:start; }
+  .enterprise-lifecycle-govern h3 { width:auto; }
+}
+@media (max-width:1023px) {
+  .enterprise-lifecycle { background:var(--color-bg-secondary); --lifecycle-ring-edge:16px; }
+  .enterprise-lifecycle-content { display:flex; flex-direction:column; gap:32px; }
+  .enterprise-lifecycle-loop { position:relative; display:flex; flex-direction:column; gap:32px; padding:24px 0; border-radius:24px; }
+  .enterprise-lifecycle-ring { inset-inline:calc((100% - max(100vw,390px)) / 2 + var(--lifecycle-ring-edge)); }
+  .enterprise-lifecycle-govern { display:flex; flex-direction:column; gap:12px; }
+}
+@media (max-width:767px) {
+  .enterprise-lifecycle { --lifecycle-ring-edge:12px; }
+}
+@keyframes enterprise-lifecycle-orbit {
+  from { stroke-dashoffset:var(--lifecycle-offset); }
+  to { stroke-dashoffset:calc(var(--lifecycle-offset) - var(--lifecycle-perimeter)); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .enterprise-lifecycle-highlight { animation:none; }
+}
+
+/* Deployment Topologies — 592:8979. */
+.enterprise-copy-grid--deployment { display:flex; flex-direction:column; gap:32px; min-width:0; }
+.enterprise-deployment .enterprise-copy { border-top:1px solid var(--color-border-heavy); padding-top:16px; }
+.enterprise-deployment-note { color:var(--color-text-secondary); }
+@media (min-width:1024px) {
+  .enterprise-deployment > .container { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:48px; align-items:start; }
+}
+
+/* Tablet CTA uses the same centered composition as Mobile. */
+@media (min-width:768px) and (max-width:1023px) {
+  .enterprise-cta { justify-content:center; }
+  .enterprise-cta > .container { justify-content:center; align-items:center; text-align:center; }
 }
