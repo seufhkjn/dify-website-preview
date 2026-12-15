@@ -2,7 +2,8 @@
   const hero = document.querySelector('.cloud-hero-art');
   const page = document.querySelector('.cloud-page');
   const reflection = page?.querySelector('.cloud-hero-reflection');
-  if (!hero || !reflection) return;
+  const image = reflection?.querySelector('img');
+  if (!hero || !reflection || !image) return;
   let pending = false;
   function update() {
     pending = false;
@@ -13,6 +14,11 @@
     // The sculpture's pedestal is centered at x=558.5 in its 1057px source canvas.
     const height = art.height * 1.2;
     const width = height * 1964 / 4436;
+    image.sizes = `${Math.ceil(width)}px`;
+    if (!image.hasAttribute('src')) {
+      image.srcset = image.dataset.srcset;
+      image.src = image.dataset.src;
+    }
     const heroSection = hero.closest('.cloud-hero');
     const visibleBottom = Math.min(art.bottom - art.height * 14 / 1488,
       heroSection ? heroSection.getBoundingClientRect().bottom : Infinity);

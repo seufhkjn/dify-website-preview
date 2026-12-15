@@ -20,7 +20,7 @@
 #cloud-pricing-heading { text-align:center; }
 #cloud-pricing-heading span { color:var(--color-text-high-light); }
 .cloud-plan-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
-.cloud-plan-card { position:relative; min-width:0; display:flex; flex-direction:column; gap:40px; padding:24px 32px; border:1px solid var(--color-border-default); border-radius:16px; background:var(--color-fill-glass); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+.cloud-plan-card { position:relative; min-width:0; display:flex; flex-direction:column; gap:40px; padding:24px 32px; border:1px solid var(--color-stroke-line-stroke-card); border-radius:16px; background:var(--color-fill-glass); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
 .cloud-plan-card.is-popular { background:var(--color-fill-default); }
 @media (min-width:1024px) and (hover:hover) {
   .cloud-plan-card { transform-origin:center; transition:transform 200ms ease-out; }
@@ -110,9 +110,9 @@
   .cloud-capabilities .capability-copy { max-width:var(--cloud-copy-width); }
 }
 .cloud-capabilities > .container { max-width:1140px; }
-/* Add 64px to the existing desktop section bottom padding. */
+/* The desktop feature row has 64px of container space before the section padding. */
 @media (min-width:1024px) {
-  .cloud-page .cloud-capabilities { padding-bottom:calc(var(--layout-section-padding-bottom) + 64px); }
+  .cloud-page .cloud-capabilities { padding-block:var(--layout-section-padding-top) var(--layout-section-padding-bottom); }
 }
 @media (min-width:1024px) {
   /* Both fading images follow one measured canvas, including the incoming panel. */
@@ -169,9 +169,6 @@
 .cloud-approach-copy { display:flex; flex-direction:column; gap:14px; min-width:0; }
 .cloud-approach-copy h3 { font-size:var(--text-body-m-font-size); line-height:var(--text-body-m-line-height); font-weight:var(--text-body-m-font-weight); color:var(--color-text-primary); }
 .cloud-approach-copy ul { list-style:none; padding:0; margin:0; font-size:var(--text-body-s-font-size); line-height:var(--text-body-s-line-height); font-weight:var(--text-body-s-font-weight); color:var(--color-text-secondary); }
-.cloud-approach-copy li { position:relative; }
-.cloud-approach-copy li + li { margin-top:4px; }
-.cloud-approach-copy li::before { content:""; position:absolute; left:-16px; top:calc(.5lh - 2px); width:4px; height:4px; border-radius:50%; background:currentColor; }
 .cloud-approach-slot { position:relative; width:100%; min-width:0; border-radius:16px; box-shadow:0 4px 4px rgb(0 0 0 / .1); }
 .cloud-approach-slot img { display:block; width:100%; height:auto; aspect-ratio:480 / 420; border-radius:inherit; }
 @media (max-width:767px) {
@@ -203,9 +200,6 @@
   .cloud-approaches-detail h3 { font-size:var(--text-body-m-font-size); line-height:var(--text-body-m-line-height); font-weight:400; color:var(--color-text-primary); }
   .cloud-page .cloud-approaches-detail.is-active > h3 { color:var(--color-text-high-light); }
   .cloud-approaches-detail ul { list-style:none; padding:0; margin:0; font-size:var(--text-body-s-font-size); line-height:var(--text-body-s-line-height); font-weight:400; color:var(--color-text-secondary); }
-  .cloud-approaches-detail li { position:relative; }
-  .cloud-approaches-detail li + li { margin-top:4px; }
-  .cloud-approaches-detail li::before { content:""; position:absolute; left:-16px; top:calc(.5lh - 2px); width:4px; height:4px; border-radius:50%; background:currentColor; }
   .cloud-approaches-text { height:470px; overflow:visible; padding-left:20px; margin-left:-20px; width:calc(100% + 20px); max-width:calc(var(--cloud-copy-width) + 20px); }
 }
 @media (min-width:1024px) and (prefers-reduced-motion:no-preference) {
@@ -231,7 +225,7 @@
 .cloud-stories > .cloud-stories-container { max-width:1000px; padding:0 var(--layout-container-padding-horizontal); gap:32px; align-items:center; }
 #cloud-stories-heading { text-align:center; }
 .cloud-story-cards { width:100%; display:grid; grid-template-columns:minmax(0,1fr); align-items:start; gap:24px; }
-.cloud-story-card { min-width:0; display:flex; flex-direction:column; gap:24px; padding:24px; border-radius:26px; background:var(--color-fill-gray); box-shadow:inset 0 0 0 1px var(--color-border-light); }
+.cloud-story-card { min-width:0; display:flex; flex-direction:column; gap:24px; padding:24px; border-radius:26px; background:var(--color-fill-gray); box-shadow:inset 0 0 0 1px var(--color-stroke-line-light); }
 .cloud-story-quote { min-height:0; }
 .cloud-story-customer { display:flex; gap:16px; align-items:flex-start; }
 .cloud-story-customer img { width:48px; height:48px; object-fit:cover; border-radius:50%; flex:none; }
@@ -255,9 +249,6 @@
 .cloud-story-slot { min-width:0; }
 
 
-@media (min-width:1024px) and (prefers-reduced-motion:no-preference) {
-  .cloud-capabilities .capability-copy { translate:0 var(--capabilities-scroll-y, 0px); }
-}
 
 /* Marketplace / 471:2994: image stays fixed while the full copy column scrolls. */
 .cloud-marketplace { overflow-x:clip; background:var(--color-bg-primary); padding-block:var(--layout-section-padding-top) var(--layout-section-padding-bottom); }
@@ -272,7 +263,6 @@
 .cloud-marketplace-visual .cloud-marketplace-button { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:300px; height:50px; min-height:0; font-size:var(--text-body-m-font-size); line-height:var(--text-body-m-line-height); font-weight:400; }
 .cloud-marketplace-copy { display:flex; flex-direction:column; gap:32px; max-width:360px; min-width:0; }
 .cloud-marketplace-copy p { color:var(--color-text-secondary); }
-@media (min-width:1024px) and (prefers-reduced-motion:no-preference) { .cloud-marketplace-copy { translate:0 var(--benefits-scroll-y,0px); } }
 @media (min-width:1024px) and (max-width:1150px) {
   .cloud-marketplace-row { grid-template-columns:minmax(0,1fr) minmax(0,360px); }
   .cloud-marketplace-visual { width:min(480px,100%); }
@@ -382,7 +372,7 @@
 
 /* Cloud desktop content between Hero and Pricing. */
 @media (min-width:1024px) {
-  .cloud-page :is(.cloud-intro,.cloud-capabilities,.cloud-approaches,.cloud-marketplace) > .container { max-width:1280px; }
+  .cloud-page :is(.cloud-intro,.cloud-approaches,.cloud-marketplace) > .container { max-width:1280px; }
 }
 
 /* Preserve designed element widths and distribute remaining space between columns. */
@@ -420,7 +410,7 @@
 .cloud-approach-slot::after,
 .cloud-approaches-box::after {
   content:""; position:absolute; inset:0; border-radius:inherit;
-  box-shadow:inset 0 0 0 1px var(--color-border-default);
+  box-shadow:inset 0 0 0 1px var(--color-stroke-line-stroke-card);
   pointer-events:none; z-index:1;
 }
 
@@ -432,19 +422,22 @@
 }
 
 /* Benefits / 592:9047: bordered Text Cards and a trailing note. */
-.cloud-page .cloud-intro .cloud-benefit { border-top:1px solid var(--color-border-heavy); padding-top:16px; gap:12px; }
+.cloud-page .cloud-intro .cloud-benefit { border-top:1px solid var(--color-stroke-line-divider); padding-top:16px; gap:12px; }
 .cloud-page .cloud-intro .cloud-benefit > h3 {
   font-size:var(--text-heading-s-font-size); line-height:var(--text-heading-s-line-height);
   font-weight:var(--text-heading-s-font-weight); letter-spacing:var(--text-heading-s-letter-spacing); color:var(--color-text-primary);
 }
-.cloud-benefit-body,.cloud-benefits-note {
+.cloud-page .cloud-intro .cloud-benefit-body,.cloud-benefits-note {
   font-size:var(--text-body-s-font-size); line-height:var(--text-body-s-line-height);
   font-weight:var(--text-body-s-font-weight); letter-spacing:var(--text-body-s-letter-spacing);
 }
-.cloud-benefit-body { color:var(--color-text-primary); display:flex; flex-direction:column; gap:.5em; }
+.cloud-page .cloud-intro .cloud-benefit-body { color:var(--color-text-primary); margin:0; padding:0; list-style:none; }
+:is(.cloud-benefit-body,.cloud-approaches-description) > li { position:relative; }
+:is(.cloud-benefit-body,.cloud-approaches-description) > li::before { content:""; position:absolute; left:-16px; top:calc(.5lh - 2px); width:4px; height:4px; border-radius:50%; background:currentColor; }
+:is(.cloud-benefit-body,.cloud-approaches-description) > li + li { margin-top:4px; }
 .cloud-benefits-note { margin:0; width:100%; max-width:800px; color:var(--color-text-secondary); }
 @media (prefers-reduced-motion:no-preference) {
-  .cloud-benefits [data-benefit-entrance].is-benefit-pending { opacity:0; transform:translateY(128px); }
+  [data-card-entrance].is-card-pending { opacity:0; transform:translateY(128px); }
 }
 
 /* Approaches / 467:2765: new desktop layout, existing motion controller. */
@@ -458,10 +451,46 @@
   .cloud-approaches-box[data-approach-box="no-code"] > img { width:498px; height:448px; left:-9px; top:-15px; box-shadow:0 4px 4px rgb(0 0 0 / .1); }
   .cloud-approaches-box[data-approach-box="low-code"] > img { width:356px; height:366px; left:calc(50% - 178px); top:27px; box-shadow:0 4px 4px rgb(0 0 0 / .1); }
   .cloud-approaches-box[data-approach-box="code"] > img { width:397px; height:1116px; left:40px; top:18px; }
-  .cloud-page .cloud-approaches .cloud-approaches-detail > h3 { font-size:var(--text-heading-s-font-size); line-height:var(--text-heading-s-line-height); font-weight:var(--text-heading-s-font-weight); }
-  .cloud-approaches-description { display:flex; flex-direction:column; gap:8px; color:var(--color-text-primary); font-size:var(--text-body-s-font-size); line-height:var(--text-body-s-line-height); font-weight:400; letter-spacing:-.024em; }
+
 }
 @media (min-width:1024px) and (max-width:1039px) {
   /* Keep the existing 48px minimum gap even at the narrowest Laptop width. */
   .cloud-page .cloud-approaches > .cloud-approaches-container { padding-right:48px; }
+}
+
+/* Keep the stack clear of the viewport edge while preserving the title alignment. */
+@media (min-width:1024px) {
+  .cloud-approaches { --approaches-left-inset:max(0px, calc(16px - (100vw - min(100vw, 1140px)) / 2)); }
+  .cloud-page .cloud-approaches > .cloud-approaches-container { padding-left:var(--approaches-left-inset); }
+  .cloud-approaches-heading { margin-left:calc(0px - var(--approaches-left-inset)); }
+}
+@media (min-width:1024px) and (max-width:1031px) {
+  .cloud-page .cloud-approaches > .cloud-approaches-container { padding-right:40px; }
+}
+
+@media (min-width:1024px) {
+  .cloud-page .cloud-capabilities > .container { max-width:1140px; padding-bottom:64px; }
+  .cloud-page .cloud-capabilities .capability-copy { padding-top:0; }
+  .cloud-page .cloud-capabilities .capability-copy > h3 {
+    font-size:var(--text-heading-s-font-size);
+    line-height:var(--text-heading-s-line-height);
+    font-weight:var(--text-heading-s-font-weight);
+  }
+  .cloud-page .cloud-capabilities .capability-copy > p {
+    color:var(--color-text-primary);
+  }
+}
+
+.cloud-page .section .cloud-text-card > h3 {
+  font-size:var(--text-heading-s-font-size);
+  line-height:var(--text-heading-s-line-height);
+  font-weight:var(--text-heading-s-font-weight);
+  letter-spacing:var(--text-heading-s-letter-spacing);
+}
+.cloud-page .section .cloud-text-card > :is(ul,p) {
+  font-size:var(--text-body-s-font-size);
+  line-height:var(--text-body-s-line-height);
+  font-weight:var(--text-body-s-font-weight);
+  letter-spacing:var(--text-body-s-letter-spacing);
+  color:var(--color-text-primary);
 }
