@@ -5,26 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="AI for consumer brands. Campaigns ship faster than IT can build for them. Rather than route every request through a queue, the brand, marketing and operations teams build their own AI agents. A century-old company makes agent-building a company-wide skill.">
   <title>Consumer Goods &amp; FMCG Solutions — Dify</title>
-  <link rel="stylesheet" href="color-variables.css?v=figma-colors-20261201">
-  <link rel="stylesheet" href="styles.css?v=pointer-cursor-20261208">
+  <link rel="stylesheet" href="color-variables.css?v=glass60-20261218">
+  <link rel="stylesheet" href="styles.css?v=single-line-buttons-20261217">
   <link rel="stylesheet" href="home.css?v=section-header-zero-20261211">
-  <link rel="stylesheet" href="home-navigation.css?v=figma-colors-20261201">
-  <link rel="stylesheet" href="products-menu.css?v=nav-item-timing-20261210">
+  <link rel="stylesheet" href="home-navigation.css?v=10faabe61209">
+  <link rel="stylesheet" href="products-menu.css?v=item-fade-20261218">
   <link rel="stylesheet" href="tablet-menu.css?v=continuous-press-20261210">
   <link rel="stylesheet" href="mobile-navigation.css?v=mobile-body-20261210">
   <link rel="stylesheet" href="label-link.css?v=figma-colors-20261201">
-  <link rel="stylesheet" href="design-parameters.css?v=mobile-body-20261210">
+  <link rel="stylesheet" href="design-parameters.css?v=display-l-20261218">
   <script src="responsive-layout.js?v=tablet-device-20261130"></script>
   <script src="navigation.js?v=logo-home-top-20261130" defer></script>
   <script src="language-switcher.js?v=logo-home-top-20261130" defer></script>
   <script src="products-menu.js?v=tablet-device-20261130" defer></script>
-  <script src="tablet-menu.js?v=continuous-press-20261210" defer></script>
+  <script src="tablet-menu.js?v=pricing-20261217" defer></script>
   <script src="ghost-button.js?v=20261201" defer></script>
   <script src="home.js?v=section-half-entrance-20261209" defer></script>
   <script src="mobile-navigation.js?v=mobile-nav-state-20261202" defer></script>
   <link rel="stylesheet" href="design-bindings.css?v=mobile-video-flush-20261210">
-  <link rel="stylesheet" href="solutions.css?v=industries-20261211">
-  <script src="solutions.js?v=mobile" defer></script>
+  <link rel="stylesheet" href="solutions.css?v=case-count-20261218">
+  <script src="solutions.js?v=case-count-20261218" defer></script>
   <link rel="stylesheet" href="design-bindings.css?v=20261208">
 </head>
 <body id="top">
@@ -38,7 +38,7 @@
             <button class="nav-link products-trigger submenu-trigger" type="button" aria-expanded="false" aria-controls="products-menu">Products</button>
             <button class="nav-link submenu-trigger" type="button" aria-expanded="false" aria-controls="solutions-menu">Solutions</button>
             <a class="nav-link">Docs</a>
-            <a class="nav-link">Pricing</a>
+            <a class="nav-link" href="pricing.html">Pricing</a>
             <button class="nav-link submenu-trigger" type="button" aria-expanded="false" aria-controls="company-menu">Company</button>
           </div>
           <div class="utilities">
@@ -61,9 +61,8 @@
     </header>
 <section class="products-menu" id="products-menu" aria-label="Products" tabindex="-1" hidden data-figma-id="83:1151">
 <ul class="products-grid">
-<li class="product-item"><h2 class="product-title"><img src="assets/navigation/product-arrow.svg?v=grid-update-20261126" width="16" height="16" alt=""><span>Workflow Studio</span></h2><p class="product-description">Visual Builder for Agentic Workflows</p></li>
-<li class="product-item"><h2 class="product-title"><img src="assets/navigation/product-arrow.svg?v=grid-update-20261126" width="16" height="16" alt=""><span>Agents</span></h2><p class="product-description">Autonomous agents with tools and memory</p></li>
-<li class="product-item"><h2 class="product-title"><img src="assets/navigation/product-arrow.svg?v=grid-update-20261126" width="16" height="16" alt=""><span>Knowledge Pipeline</span></h2><p class="product-description">Prepare searchable knowledge bases</p></li>
+<li class="product-item"><h2 class="product-title"><img src="assets/navigation/product-arrow.svg?v=grid-update-20261126" width="16" height="16" alt=""><span><a href="workflow-studio.html">Workflow Studio</a></span></h2><p class="product-description"><a href="workflow-studio.html">Visual Builder for Agentic Workflows</a></p></li>
+<li class="product-item"><h2 class="product-title"><img src="assets/navigation/product-arrow.svg?v=grid-update-20261126" width="16" height="16" alt=""><span><a href="knowledge-pipeline.html">Knowledge Pipeline</a></span></h2><p class="product-description"><a href="knowledge-pipeline.html">Prepare searchable knowledge bases</a></p></li>
 <li class="product-item"><h2 class="product-title"><img src="assets/navigation/product-arrow.svg?v=grid-update-20261126" width="16" height="16" alt=""><span>Marketplace</span></h2><p class="product-description">Explore Dify tools, models, and integrations</p></li>
 <li class="product-item"><h2 class="product-title"><img src="assets/navigation/product-arrow.svg?v=grid-update-20261126" width="16" height="16" alt=""><span><a href="dify-cloud.html">Dify Cloud</a></span></h2><p class="product-description"><a href="dify-cloud.html">Hosted SaaS — prototype to production</a></p></li>
 <li class="product-item"><h2 class="product-title"><img src="assets/navigation/product-arrow.svg?v=grid-update-20261126" width="16" height="16" alt=""><span><a href="dify-enterprise.html">Dify Enterprise</a></span></h2><p class="product-description"><a href="dify-enterprise.html">Hosted SaaS — prototype to production</a></p></li>
@@ -73,22 +72,22 @@
 
 <section class="products-menu navigation-submenu" id="solutions-menu" aria-label="Solutions" tabindex="-1" hidden data-figma-id="92:1419">
 <ul class="products-grid products-grid--solutions">
-<li class="product-item" style="grid-row: 1; grid-column: 1" data-figma-id="93:644"><h2 class="product-title"><img src="assets/navigation/product-arrow.svg?v=grid-update-20261126" width="16" height="16" alt=""><span><a href="solutions.html">Assessment &amp; Testing</a></span></h2><p class="product-description"></p></li>
-<li class="product-item" style="grid-row: 2; grid-column: 1" data-figma-id="93:650"><h2 class="product-title"><img src="assets/navigation/product-arrow.svg?v=grid-update-20261126" width="16" height="16" alt=""><span><a href="solutions-manufacturing-and-industrial-technology.html">Manufacturing &amp; Industrial</a></span></h2><p class="product-description"></p></li>
-<li class="product-item" style="grid-row: 3; grid-column: 1" data-figma-id="93:656"><h2 class="product-title"><img src="assets/navigation/product-arrow.svg?v=grid-update-20261126" width="16" height="16" alt=""><span><a href="solutions-consumer-goods-and-fmcg.html">Consumer Goods &amp; FMCG</a></span></h2><p class="product-description"></p></li>
-<li class="product-item" style="grid-row: 4; grid-column: 1" data-figma-id="93:662"><h2 class="product-title"><img src="assets/navigation/product-arrow.svg?v=grid-update-20261126" width="16" height="16" alt=""><span><a href="solutions-professional-services-and-audit.html">Professional Services &amp; Audit</a></span></h2><p class="product-description"></p></li>
-<li class="product-item" style="grid-row: 4; grid-column: 2" data-figma-id="93:668"><h2 class="product-title"><img src="assets/navigation/product-arrow.svg?v=grid-update-20261126" width="16" height="16" alt=""><span><a href="solutions-education.html">Education</a></span></h2><p class="product-description"></p></li>
-<li class="product-item" style="grid-row: 1; grid-column: 2" data-figma-id="93:674"><h2 class="product-title"><img src="assets/navigation/product-arrow.svg?v=grid-update-20261126" width="16" height="16" alt=""><span><a href="solutions-banking-and-financial-services.html">Banking &amp; Financial Services</a></span></h2><p class="product-description"></p></li>
-<li class="product-item" style="grid-row: 2; grid-column: 2" data-figma-id="93:680"><h2 class="product-title"><img src="assets/navigation/product-arrow.svg?v=grid-update-20261126" width="16" height="16" alt=""><span><a href="solutions-pharma-and-life-sciences.html">Pharma &amp; Life Sciences</a></span></h2><p class="product-description"></p></li>
-<li class="product-item" style="grid-row: 3; grid-column: 2" data-figma-id="93:686"><h2 class="product-title"><img src="assets/navigation/product-arrow.svg?v=grid-update-20261126" width="16" height="16" alt=""><span><a href="solutions-semiconductor.html">Semiconductor</a></span></h2><p class="product-description"></p></li>
-<li class="product-item" style="grid-row: 5; grid-column: 1" data-figma-id="93:692"><h2 class="product-title"><img src="assets/navigation/product-arrow.svg?v=grid-update-20261126" width="16" height="16" alt=""><span><a href="solutions-logistics-and-supply-chain.html">Logistics &amp; Supply Chain</a></span></h2><p class="product-description"></p></li>
-<li class="product-item" style="grid-row: 5; grid-column: 2" data-figma-id="93:698"><h2 class="product-title"><img src="assets/navigation/product-arrow.svg?v=grid-update-20261126" width="16" height="16" alt=""><span><a href="solutions-internet-and-media.html">Internet &amp; Media</a></span></h2><p class="product-description"></p></li>
-<li class="product-item" style="grid-row: 6; grid-column: 1" data-figma-id="93:704"><h2 class="product-title"><img src="assets/navigation/product-arrow.svg?v=grid-update-20261126" width="16" height="16" alt=""><span><a href="solutions-public-sector.html">Public Sector</a></span></h2><p class="product-description"></p></li>
+<li class="product-item" data-figma-id="93:644"><h2 class="product-title"><img src="assets/navigation/product-arrow.svg?v=grid-update-20261126" width="16" height="16" alt=""><span><a href="solutions.html">Assessment &amp; Testing</a></span></h2><p class="product-description"></p></li>
+<li class="product-item" data-figma-id="93:650"><h2 class="product-title"><img src="assets/navigation/product-arrow.svg?v=grid-update-20261126" width="16" height="16" alt=""><span><a href="solutions-manufacturing-and-industrial-technology.html">Manufacturing &amp; Industrial</a></span></h2><p class="product-description"></p></li>
+<li class="product-item" data-figma-id="93:656"><h2 class="product-title"><img src="assets/navigation/product-arrow.svg?v=grid-update-20261126" width="16" height="16" alt=""><span><a href="solutions-consumer-goods-and-fmcg.html">Consumer Goods &amp; FMCG</a></span></h2><p class="product-description"></p></li>
+<li class="product-item" data-figma-id="93:662"><h2 class="product-title"><img src="assets/navigation/product-arrow.svg?v=grid-update-20261126" width="16" height="16" alt=""><span><a href="solutions-professional-services-and-audit.html">Professional Services &amp; Audit</a></span></h2><p class="product-description"></p></li>
+<li class="product-item" data-figma-id="93:668"><h2 class="product-title"><img src="assets/navigation/product-arrow.svg?v=grid-update-20261126" width="16" height="16" alt=""><span><a href="solutions-education.html">Education</a></span></h2><p class="product-description"></p></li>
+<li class="product-item" data-figma-id="93:674"><h2 class="product-title"><img src="assets/navigation/product-arrow.svg?v=grid-update-20261126" width="16" height="16" alt=""><span><a href="solutions-banking-and-financial-services.html">Banking &amp; Financial Services</a></span></h2><p class="product-description"></p></li>
+<li class="product-item" data-figma-id="93:680"><h2 class="product-title"><img src="assets/navigation/product-arrow.svg?v=grid-update-20261126" width="16" height="16" alt=""><span><a href="solutions-pharma-and-life-sciences.html">Pharma &amp; Life Sciences</a></span></h2><p class="product-description"></p></li>
+<li class="product-item" data-figma-id="93:686"><h2 class="product-title"><img src="assets/navigation/product-arrow.svg?v=grid-update-20261126" width="16" height="16" alt=""><span><a href="solutions-semiconductor.html">Semiconductor</a></span></h2><p class="product-description"></p></li>
+<li class="product-item" data-figma-id="93:692"><h2 class="product-title"><img src="assets/navigation/product-arrow.svg?v=grid-update-20261126" width="16" height="16" alt=""><span><a href="solutions-logistics-and-supply-chain.html">Logistics &amp; Supply Chain</a></span></h2><p class="product-description"></p></li>
+<li class="product-item" data-figma-id="93:698"><h2 class="product-title"><img src="assets/navigation/product-arrow.svg?v=grid-update-20261126" width="16" height="16" alt=""><span><a href="solutions-internet-and-media.html">Internet &amp; Media</a></span></h2><p class="product-description"></p></li>
+<li class="product-item" data-figma-id="93:704"><h2 class="product-title"><img src="assets/navigation/product-arrow.svg?v=grid-update-20261126" width="16" height="16" alt=""><span><a href="solutions-public-sector.html">Public Sector</a></span></h2><p class="product-description"></p></li>
 </ul>
 </section>
 <section class="products-menu navigation-submenu" id="company-menu" aria-label="Company" tabindex="-1" hidden data-figma-id="92:1432">
 <ul class="products-grid products-grid--company">
-<li class="product-item" style="grid-row: 1; grid-column: 2" data-figma-id="93:710"><h2 class="product-title"><img src="assets/navigation/product-arrow.svg?v=grid-update-20261126" width="16" height="16" alt=""><span>About Us</span></h2><p class="product-description"></p></li>
+<li class="product-item" style="grid-row: 1; grid-column: 2" data-figma-id="93:710"><h2 class="product-title"><img src="assets/navigation/product-arrow.svg?v=grid-update-20261126" width="16" height="16" alt=""><span><a href="about-us.html">About Us</a></span></h2><p class="product-description"></p></li>
 <li class="product-item" style="grid-row: 3; grid-column: 2" data-figma-id="93:716"><h2 class="product-title"><img src="assets/navigation/product-arrow.svg?v=grid-update-20261126" width="16" height="16" alt=""><span>Join Us</span></h2><p class="product-description"></p></li>
 <li class="product-item" style="grid-row: 2; grid-column: 2" data-figma-id="93:722"><h2 class="product-title"><img src="assets/navigation/product-arrow.svg?v=grid-update-20261126" width="16" height="16" alt=""><span>Blog</span></h2><p class="product-description"></p></li>
 </ul>
@@ -108,24 +107,24 @@
 <section class="solutions-case-study" aria-labelledby="case-study-heading">
 <div class="case-background" aria-hidden="true"><img src="assets/solutions/ets-assessment-background.jpg" width="2400" height="1600" alt="" loading="lazy" decoding="async"></div>
 <div class="case-container">
-<h2 id="case-study-heading"><span class="case-heading-full">Deployed in Production at.</span><span class="case-heading-mobile">Deployed in<br>Production at.</span></h2>
+<h2 id="case-study-heading"><span class="case-heading-full">Deployed in Production At.</span><span class="case-heading-mobile">Deployed in<br>Production At.</span></h2>
 <div class="case-logo" hidden></div>
 <div class="case-content">
-<div class="case-overview"><div class="case-overview-copy"><h3>A century-old consumer-goods group (Japan): agent-building as a company-wide skill</h3><div class="case-description"><p>A century-old Japanese consumer-goods group is using Dify to train 100 in-house AI Agent developers across its business teams by the end of fiscal 2025, with a parallel target of 30+ department-specific agents in active daily operation.</p><p>These agents are built on the group&#x27;s internal generative AI service. Those that automate workflows are owned and managed by the business departments themselves, not by IT.</p><p>Leadership is deliberate about the framing: building agents is treated as a capability to spread across all employees — not a specialist skill to be gatekept by IT.</p></div></div><button type="button" class="site-button site-button--zinc case-sales">Contact Sales</button></div>
+<div class="case-overview"><div class="case-overview-copy"><h3>A Century-Old Consumer-Goods Group (Japan): Agent-Building as a Company-Wide Skill</h3><div class="case-description"><p>A century-old Japanese consumer-goods group is using Dify to train 100 in-house AI Agent developers across its business teams by the end of fiscal 2025, with a parallel target of 30+ department-specific agents in active daily operation.</p><p>These agents are built on the group&#x27;s internal generative AI service. Those that automate workflows are owned and managed by the business departments themselves, not by IT.</p><p>Leadership is deliberate about the framing: building agents is treated as a capability to spread across all employees — not a specialist skill to be gatekept by IT.</p></div></div><button type="button" class="site-button site-button--zinc case-sales">Contact Sales</button></div>
 <div class="case-results"><div class="case-metrics"><dl><div class="case-metric"><dt>Business-side Dify agent developers</dt><dd>100</dd></div><div class="case-metric"><dt>Department agents in daily operation</dt><dd>30+</dd></div><div class="case-metric"><dt>Year-old company making agent-building a company-wide skill</dt><dd>130</dd></div><div class="case-metric"><dt>Employees with access to business-built agents</dt><dd>8,346</dd></div></dl><p class="case-source">Source: Dify deployment at a century-old consumer-goods group</p></div>
 <figure class="case-testimonial"><blockquote><p>“We&#x27;re not sending the message of cutting time or reducing headcount. We&#x27;re sending the message of using generative AI to create new time.”</p></blockquote><figcaption>— the group&#x27;s Executive Officer for Corporate Digital Strategy</figcaption></figure>
 </div></div></div></section>
 
-<section class="solutions-editorial"><div class="solutions-grid"><h2 class="solutions-section-heading">Why<br> This <span>Industry</span>,<br> Why Now.</h2><div class="solutions-item" style="grid-row:1"><h3 style="grid-row:1">The constraints</h3><div class="solutions-body" style="grid-row:1"><p>Consumer goods companies run on operational pace. Brand teams ship campaigns continuously, marketing calendars have fixed dates, and the number of SKUs, markets and channels keeps growing.</p><p>At the same time, IT capacity is finite and AI requests from the business keep outpacing what development teams can build and deploy.</p><p>The result is a growing gap between what marketing and operations teams want to do and what they can actually ship.</p></div></div><div class="solutions-item" style="grid-row:2"><h3 style="grid-row:2">The role of AI</h3><div class="solutions-body" style="grid-row:2"><p>For this industry, the shift is not another assistant. It is who gets to build. Non-engineers inside brand, marketing and operations teams can build and run their own AI agents on Dify — without waiting for IT to build it for them, and without IT losing control of the underlying platform.</p></div></div></div></section>
-<section class="solutions-editorial"><div class="solutions-grid"><h2 class="solutions-section-heading">Patterns<br> We See.</h2><div class="solutions-item" style="grid-row:1"><h3 style="grid-row:1">Business teams build their own agents</h3><div class="solutions-body" style="grid-row:1"><p>Instead of routing every AI request through IT, non-engineers inside brand, marketing and operations build their own Dify agents. They define the inputs, connect the data sources they need, and deploy to their teams. IT manages the platform layer and the governance rules. Business teams manage their own application logic.</p></div></div><div class="solutions-item" style="grid-row:2"><h3 style="grid-row:2">Marketing content workflows</h3><div class="solutions-body" style="grid-row:2"><p>Multi-step Dify workflows start from a target persona, pull historical performance data, generate content variations across formats and markets, and produce outputs ready for review. The process that once required several rounds of briefing and content production gets compressed into a workflow that teams run themselves.</p></div></div><div class="solutions-item" style="grid-row:3"><h3 style="grid-row:3">Internal productivity at scale</h3><div class="solutions-body" style="grid-row:3"><p>Email drafting, meeting minutes, document and policy search, simple OCR pipelines — these are built on Dify by the teams that need them. A small platform team can support a large number of these without each one requiring a development project.</p></div></div></div></section>
-<section class="solutions-cta" aria-labelledby="solutions-cta-heading" data-figma-desktop="323:5417" data-figma-laptop="323:5427" data-figma-tablet="323:5437" data-figma-mobile="323:5621">
+<section class="solutions-editorial"><div class="solutions-grid"><h2 class="solutions-section-heading">Why<br> This <span>Industry</span>,<br> Why Now.</h2><div class="solutions-item" style="grid-row:1"><h3 style="grid-row:1">The Constraints</h3><div class="solutions-body" style="grid-row:1"><p>Consumer goods companies run on operational pace. Brand teams ship campaigns continuously, marketing calendars have fixed dates, and the number of SKUs, markets and channels keeps growing.</p><p>At the same time, IT capacity is finite and AI requests from the business keep outpacing what development teams can build and deploy.</p><p>The result is a growing gap between what marketing and operations teams want to do and what they can actually ship.</p></div></div><div class="solutions-item" style="grid-row:2"><h3 style="grid-row:2">The Role of AI</h3><div class="solutions-body" style="grid-row:2"><p>For this industry, the shift is not another assistant. It is who gets to build. Non-engineers inside brand, marketing and operations teams can build and run their own AI agents on Dify — without waiting for IT to build it for them, and without IT losing control of the underlying platform.</p></div></div></div></section>
+<section class="solutions-editorial"><div class="solutions-grid"><h2 class="solutions-section-heading">Patterns<br> We See.</h2><div class="solutions-item" style="grid-row:1"><h3 style="grid-row:1">Business Teams Build Their Own Agents</h3><div class="solutions-body" style="grid-row:1"><p>Instead of routing every AI request through IT, non-engineers inside brand, marketing and operations build their own Dify agents. They define the inputs, connect the data sources they need, and deploy to their teams. IT manages the platform layer and the governance rules. Business teams manage their own application logic.</p></div></div><div class="solutions-item" style="grid-row:2"><h3 style="grid-row:2">Marketing Content Workflows</h3><div class="solutions-body" style="grid-row:2"><p>Multi-step Dify workflows start from a target persona, pull historical performance data, generate content variations across formats and markets, and produce outputs ready for review. The process that once required several rounds of briefing and content production gets compressed into a workflow that teams run themselves.</p></div></div><div class="solutions-item" style="grid-row:3"><h3 style="grid-row:3">Internal Productivity at Scale</h3><div class="solutions-body" style="grid-row:3"><p>Email drafting, meeting minutes, document and policy search, simple OCR pipelines — these are built on Dify by the teams that need them. A small platform team can support a large number of these without each one requiring a development project.</p></div></div></div></section>
+<section class="solutions-cta" aria-labelledby="solutions-cta-heading" data-figma-desktop="770:7475" data-figma-laptop="770:7560" data-figma-tablet="770:7646" data-figma-mobile="770:7734">
 <div class="solutions-cta-container">
 <img src="assets/solutions/assessment-hero.png" width="146" height="120" alt="" loading="lazy">
 <h2 id="solutions-cta-heading">Discuss Consumer Goods &amp; FMCG Workflows with Dify.</h2>
 <button class="site-button" type="button">Contact Sales</button>
 </div></section>
 
-<footer class="site-footer" data-figma-desktop="183:9227" data-figma-laptop="183:9320" data-figma-tablet="183:9413" data-figma-mobile="183:9506">
+<footer class="site-footer" data-figma-desktop="770:6436" data-figma-laptop="770:6511" data-figma-tablet="770:6588" data-figma-mobile="770:6662">
 <div class="footer-top">
 <div class="footer-menu">
 <div class="footer-menu-column">
@@ -137,8 +136,8 @@
 <li><button class="footer-item" type="button">Roadmap</button></li>
 </ul></div>
 <div class="footer-menu-group footer-menu-group--programs"><h3>Programs</h3><ul>
-<li><button class="footer-item" type="button">Education</button></li>
-<li><button class="footer-item" type="button">Partner</button></li>
+<li><a class="footer-item" href="dify-education.html">Education</a></li>
+<li><a class="footer-item" href="partner.html">Partner</a></li>
 <li><button class="footer-item" type="button">Dify Affiliate<br class="footer-mobile-break">
 Program</button></li>
 </ul></div>
@@ -147,18 +146,18 @@ Program</button></li>
 <div class="footer-menu-group footer-menu-group--company"><h3>Company</h3><ul>
 <li><button class="footer-item" type="button">Talk to Us</button></li>
 <li><button class="footer-item" type="button">Join Us</button></li>
-<li><button class="footer-item" type="button">Dify Brand<br class="footer-mobile-break">
-Guidelines</button></li>
+<li><a class="footer-item" href="brand-guidelines.html">Dify Brand<br class="footer-mobile-break">
+Guidelines</a></li>
 </ul></div>
 <div class="footer-menu-group footer-menu-group--terms"><h3>Terms &amp; Policies</h3><ul>
-<li><button class="footer-item" type="button">Data Protection Agreement</button></li>
-<li class="footer-marketplace"><button class="footer-item" type="button">Marketplace Agreement</button></li>
-<li><button class="footer-item" type="button">End User License Agreement</button></li>
-<li><button class="footer-item" type="button">Dify Affiliate Program Agreement</button></li>
-<li><button class="footer-item" type="button">Terms of Service</button></li>
-<li><button class="footer-item" type="button">Privacy Policy</button></li>
-<li><button class="footer-item" type="button">Cookie Settings</button></li>
-<li><button class="footer-item" type="button">Dify Brand Usage Terms</button></li>
+<li><a class="footer-item" href="data-protection-agreement.html">Data Protection Agreement</a></li>
+<li class="footer-marketplace"><a class="footer-item" href="marketplace-agreement.html">Marketplace Agreement</a></li>
+<li><a class="footer-item" href="end-user-license-agreement.html">End User License Agreement</a></li>
+<li><a class="footer-item" href="affiliate-program-agreement.html">Dify Affiliate Program Agreement</a></li>
+<li><a class="footer-item" href="terms-of-service.html">Terms of Service</a></li>
+<li><a class="footer-item" href="privacy-policy.html">Privacy Policy</a></li>
+<li><a class="footer-item" href="cookie-policy.html">Cookie Policy</a></li>
+<li><a class="footer-item" href="brand-usage-terms.html">Dify Brand Usage Terms</a></li>
 </ul></div>
 </div>
 </div>

@@ -1,4 +1,4 @@
-/* Figma Navigation Bar 71:889. Tablet/Mobile retain the existing preview. */
+/* Figma Navigation Bar 157:7567, Tablet 160:7624, Mobile 167:1457. */
 .language-toggle .language-chevron { display: none; }
 .language-label-desktop, .tablet-menu-icon { display: none; }
 @media (min-width: 1024px) {
@@ -10,7 +10,7 @@
     height: 48px;
     color: var(--color-achromatic-black);
     background: var(--color-fill-glass);
-    border-bottom: 0;
+    border-bottom: 1px solid var(--color-stroke-line-light);
     box-shadow: none;
     -webkit-backdrop-filter: blur(44px);
     backdrop-filter: blur(44px);
@@ -101,6 +101,9 @@
   .language-options li[lang="en"] { order: 0; }
   .language-options li[lang="zh"] { order: 1; }
   .language-options li[lang="ja"] { order: 2; }
+}
+@media (min-width: 1024px) {
+  .language-picker--interactive .language-options { box-shadow: var(--shadow-s); }
 }
 @media (max-width: 1023px) {
   .site-header:not(.tablet-menu-open) .language-picker--interactive { visibility: hidden; pointer-events: none; }

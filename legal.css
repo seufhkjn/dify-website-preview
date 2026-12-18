@@ -1,0 +1,117 @@
+/* Terms of Service 829:8657 and Brand Guidelines 829:8342 */
+.policy-page .site-footer {
+  --color-text-secondary:var(--color-text-primary);
+  --color-text-heavy:var(--color-text-primary);
+}
+.document {
+  background:var(--color-bg-primary);
+  color:var(--color-text-primary);
+  min-width:0;
+  overflow-wrap:anywhere;
+  letter-spacing:var(--text-body-m-letter-spacing);
+  --paragraph-gap:var(--spacing-m);
+  --item-gap:36px;
+  --title-gap:48px;
+  --subsection-gap:72px;
+  --marker-gap:16px;
+}
+.document-part {padding-block:var(--layout-section-padding-top) var(--layout-section-padding-bottom)}
+.document-part:first-child {padding-top:calc(2 * var(--layout-section-padding-top))}
+.document-part:last-child {padding-bottom:var(--spacing-xxxl, 128px)} /* 829:8727 · spacing/XXXL */
+.policy-page .document-part:not(:first-child) {padding-top:calc(var(--subsection-gap) / 2)}
+.policy-page .document-part:not(:last-child) {padding-bottom:calc(var(--subsection-gap) / 2)}
+.document-part > .container {padding-inline:var(--layout-container-padding-horizontal)}
+.document :is(h1,h2,h3,p,ul,ol) {margin:0;min-width:0}
+.document :is(h2,h3) {scroll-margin-top:96px;text-wrap:balance}
+.document .terms-heading {letter-spacing:var(--text-heading-m-letter-spacing);white-space:normal}
+.document :is(h1,h2,h3,strong,th) {font-weight:500}
+.document header {display:grid;gap:var(--spacing-xs)}
+.document a:not(.site-button) {color:inherit;text-decoration:underline;text-underline-offset:.14em;text-decoration-thickness:1px}
+.document a:not(.site-button):hover,.brand-page .document a:not(.site-button) {color:var(--color-text-high-light)}
+.document :focus-visible {outline:2px solid var(--color-text-high-light);outline-offset:4px}
+.document :is(ul,ol) {padding:0;list-style-position:outside}
+.document li + li,.document li > p + p {margin-top:var(--spacing-xs)}
+.document li::marker {font-variant-numeric:tabular-nums}
+.document .numbered-list {list-style:none}
+.document .numbered-list > li + li {margin-top:var(--item-gap)}
+.document .numbered {position:relative}
+.document .reading-break {display:block;height:var(--spacing-s)}
+.document .clause-number {
+  font:inherit;
+  letter-spacing:inherit;
+  position:absolute;
+  right:calc(100% + var(--marker-gap));
+  top:0;
+  min-width:56px;
+  white-space:nowrap;
+  text-align:right;
+}
+.document-part .container > * + * {margin-top:var(--paragraph-gap)}
+.policy-page .container > * + :where(.numbered) {margin-top:var(--item-gap)}
+.policy-page .container > p + .continuation,
+.policy-page .container > .continuation + p:not(.numbered),
+.policy-page .document-part:has(h3) .container > p + p:not(.numbered) {margin-top:var(--spacing-s)}
+.document-part .container > :is(h2,header) + * {margin-top:var(--title-gap)}
+.document-part .container > h3 + * {margin-top:var(--item-gap)}
+.document-part .container > :not(h2) + h3 {margin-top:var(--subsection-gap)}
+.document .policy-table {
+  max-width:100%;
+  overflow:auto;
+  overscroll-behavior-x:contain;
+}
+.policy-table table {
+  border-spacing:0;
+  width:100%;
+  min-width:560px;
+  text-align:left;
+  font-size:var(--text-body-s-font-size);
+  line-height:1.35;
+}
+.policy-table table:has(tr > :nth-child(5)) {min-width:960px;table-layout:fixed}
+.policy-table :is(th,td) {
+  padding:var(--spacing-s);
+  border-bottom:1px solid var(--color-stroke-line-divider);
+  vertical-align:top;
+}
+.policy-table th {background:var(--color-bg-secondary)}
+.policy-table tr > th:first-child + td {width:64%}
+.policy-table tr:has(> :nth-child(3)) > th:first-child + td {width:auto}
+.brand-page .document {--brand-paragraph-gap:10px}
+.brand-page .document-part:first-child .container > p {max-width:880px}
+.brand-page .document-part:first-child .container > p + p {margin-top:var(--brand-paragraph-gap)}
+.brand-page .document-part:first-child .container > p + p:last-child,
+.brand-page .container > .brand-rules {margin-top:var(--title-gap)}
+.brand-copy,.brand-rule {display:flex;flex-direction:column;gap:var(--brand-paragraph-gap);min-width:0}
+.brand-copy h2 + * {margin-top:calc(var(--paragraph-gap) - var(--brand-paragraph-gap))}
+.brand-page .document li + li {margin-top:var(--brand-paragraph-gap)}
+.brand-page ul {padding-left:1.25em}
+.brand-row {display:grid;grid-template-columns:minmax(0,1fr) min(50%,500px);gap:48px;align-items:start}
+.brand-examples {grid-template-columns:repeat(2,minmax(0,1fr))}
+.brand-row img {display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+.brand-row:has(.brand-copy > :only-child) {align-items:center}
+.brand-rule h3 {font-size:var(--text-heading-s-font-size);line-height:var(--text-heading-s-line-height)}
+.brand-rules {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.brand-rules .brand-rule {padding-top:16px;border-top:1px solid var(--color-stroke-line-stroke-card);font-size:var(--text-body-s-font-size);line-height:var(--text-body-s-line-height)}
+.brand-rule {gap:var(--spacing-xs)}
+.brand-page .document-part:has(+ .document-part #download-resources) {padding-bottom:var(--title-gap)}
+.brand-page .document-part:has(#download-resources) {padding-top:0}
+.brand-page #download-resources {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.brand-page #download-resources + p {margin:0}
+.document .design-download {width:min(300px,100%);min-height:50px;text-decoration:none}
+@media (min-width:1024px) and (max-width:1240px) {
+  .document {--marker-gap:10px}
+  .document .clause-number {min-width:0}
+}
+@media (max-width:1023px) {
+  .document {--item-gap:24px;--title-gap:32px;--paragraph-gap:16px;--subsection-gap:64px;--marker-gap:10px}
+  .document .clause-number {min-width:0}
+  .policy-page .document-part > .container {padding-left:64px}
+  .brand-row,.brand-rules {grid-template-columns:minmax(0,1fr);gap:32px}
+  .brand-row img {max-width:500px;justify-self:center}
+  .document .policy-table {box-shadow:inset 0 -1px var(--color-stroke-line-divider)}
+}
+@media (max-width:767px) {
+  .document {--title-gap:24px;--subsection-gap:48px;--marker-gap:8px}
+  .policy-page .document-part > .container {padding-left:52px}
+  .document .design-download {font-size:var(--text-body-m-font-size)}
+}

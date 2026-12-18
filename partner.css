@@ -1,0 +1,115 @@
+/* Partner · 704:3710 */
+.partner-page .site-button { --button-height-l:50px; }
+.partner-hero > .container { gap:32px; }
+.partner-actions { display:flex; gap:12px; }
+.partner-actions .site-button { width:240px; }
+.partner-statue {
+  position:absolute;
+  pointer-events:none;
+  bottom:0;
+  right:var(--hero-art-right,64px);
+  height:min(721px, 100% - 100px);
+  aspect-ratio:369/1044;
+  overflow:hidden;
+}
+/* The exported artwork already contains the crop and color adjustment. */
+.partner-statue img { display:block; width:100%; height:100%; }
+@media (min-width:1440px) {
+  .partner-hero { padding-inline:128px; }
+  .partner-hero > .container { max-width:1440px; }
+  .partner-statue { height:min(1044px, 100% - 100px); right:calc(var(--hero-art-right,192px) - 64px); }
+}
+
+.partner-wall {
+  isolation:isolate;
+  position:relative;
+  overflow:clip;
+  color:var(--color-text-on-strong);
+  background:var(--color-text-heavy);
+  text-align:center;
+  padding-inline:var(--layout-container-padding-horizontal);
+}
+.partner-wall::before {
+  content:"";
+  position:absolute;
+  inset:-15.6% 0 -15.73%;
+  background:center / cover no-repeat url("assets/partner/ruins.jpg");
+  mix-blend-mode:soft-light;
+  z-index:-1;
+}
+.partner-wall > .client-wall { width:100%; padding:0 0 64px; gap:96px; }
+.partner-group { display:grid; gap:20px; }
+.partner-group h3 { color:var(--color-text-light); }
+.partner-group .client-logos { grid-template-columns:repeat(6,minmax(0,1fr)); gap:16px; }
+.partner-group .client-logos > .client-logo {
+  grid-column:auto;
+  width:100%;
+  height:88px;
+  display:grid;
+  place-items:center;
+  color:var(--color-text-on-strong);
+}
+.partner-group .client-logo::before {
+  position:static;
+  width:min(100%,var(--mark-width));
+  aspect-ratio:var(--mark-ratio);
+}
+.partner-name { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+
+.partner-benefits > .container { padding-block:64px; }
+.partner-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px; }
+.partner-cards .feature-card { display:flex; flex-direction:column; gap:12px; white-space:normal; }
+.partner-cards .is-card-pending { opacity:0; }
+.partner-find > .container {
+  display:grid;
+  grid-template-columns:464px minmax(0,1fr);
+  padding-block:64px;
+  align-items:center;
+}
+.partner-contact { display:grid; gap:32px; }
+.partner-contact .site-button { width:min(300px,100%); }
+.partner-image {
+  height:312px;
+  border-radius:var(--radius-m);
+  border:1px solid var(--color-stroke-line-stroke-card);
+  box-shadow:var(--shadow-s);
+  overflow:hidden;
+}
+/* Figma centers a 552 × 310 image in the 498 × 310 inner slot. */
+.partner-image img {
+  position:relative;
+  left:50%;
+  transform:translateX(-50%);
+  display:block;
+  height:100%;
+  width:auto;
+  aspect-ratio:552/310;
+  max-width:none;
+}
+.partner-page .wf-cta .text-body-m { max-width:800px; }
+
+@media (max-width:1023px) {
+  .partner-page .site-button { --button-height-l:48px; font-size:var(--text-body-m-font-size); line-height:var(--text-body-m-line-height); }
+  .partner-hero { min-height:calc(var(--viewport-height,100dvh) - var(--navigation-height)); }
+  .partner-hero > .container { gap:24px; }
+  .partner-statue { height:min(100% - 24px, 82vw, 900px); right:calc(var(--layout-container-padding-horizontal) + max(0px, (100% - 1000px)/2)); }
+  .partner-hero .container > * { max-width:min(600px, 65%); }
+  .partner-actions .site-button { flex:1; width:auto; }
+  .partner-wall > .client-wall { gap:56px; padding-bottom:32px; }
+  .partner-group .client-logos { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .partner-group .client-logos > .client-logo { height:64px; }
+  .partner-cards, .partner-find > .container { grid-template-columns:minmax(0,1fr); }
+  .partner-find > .container { padding-block:0; gap:32px; }
+  .partner-image { height:auto; aspect-ratio:500/312; }
+}
+@media (max-width:767px) {
+  .partner-statue { height:min(100% - 24px, 180vw); opacity:.2; }
+  .partner-hero .container > * { max-width:none; }
+  .partner-actions { flex-direction:column; }
+  .partner-contact .site-button { width:100%; }
+  .partner-wall > .client-wall { gap:40px; padding-bottom:16px; }
+  .partner-group .client-logos { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .partner-group .client-logos > .client-logo { height:56px; }
+  .partner-group .client-logo::before { width:min(100%,var(--mark-width) * .84); }
+  .partner-contact { gap:24px; }
+}

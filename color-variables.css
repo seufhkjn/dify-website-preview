@@ -10,12 +10,13 @@
   --color-bg-primary: var(--color-achromatic-white); /* color/bg/primary */
   --color-blue-blue-300: #b8d6ff; /* color/blue/blue 300 */
   --color-blue-blue-50: #f7faff; /* color/blue/blue 50 */
-  --color-border-default: var(--color-blue-blue-50); /* color/border/default */
-  --color-border-strong: var(--color-blue-blue-400); /* color/border/strong */
+  --color-stroke-line-stroke-card: var(--color-blue-blue-50); /* color/stroke&line/stroke - card */
+  --color-stroke-line-stroke-hover: var(--color-blue-blue-400); /* color/stroke&line/stroke - hover */
   --color-fill-default: var(--color-achromatic-white); /* color/fill/default */
   --color-text-high-light: var(--color-blue-blue-600); /* color/text/high light */
-  --color-fill-strong: var(--color-blue-blue-600); /* color/fill/strong */
-  --color-fill-glass: color-mix(in srgb, var(--color-achromatic-white) 50%, transparent); /* color/fill/glass */
+  --color-fill-brand: var(--color-blue-blue-600); /* color/fill/brand */
+  --color-fill-glass: color-mix(in srgb, var(--color-achromatic-white) 60%, transparent); /* color/fill/glass — VariableID:83:971 */
+  --color-fill-dark-glass: color-mix(in srgb, var(--color-achromatic-zinc-400) 20%, transparent); /* color/fill/dark glass — VariableID:696:12459 */
   --color-achromatic-zinc-25: #fbfbfb; /* color/achromatic/zinc 25 */
   --color-achromatic-zinc-50: #f9f9f9; /* color/achromatic/zinc 50 */
   --color-achromatic-zinc-100: #f3f3f3; /* color/achromatic/zinc 100 */
@@ -31,17 +32,18 @@
   --color-text-on-strong: var(--color-achromatic-white); /* color/text/on-strong */
   --color-blue-blue-900: #03009a; /* color/blue/blue 900 */
   --color-fill-heavy: var(--color-blue-blue-900); /* color/fill/heavy */
-  --color-border-heavy: var(--color-achromatic-zinc-300); /* color/border/heavy */
-  --color-button-blue-default: var(--color-blue-blue-600); /* color/botton/blue-default */
-  --color-button-blue-hover: var(--color-blue-blue-500); /* color/botton/blue-hover */
-  --color-button-blue-click: var(--color-blue-blue-900); /* color/botton/blue-click */
+  --color-stroke-line-stroke-button: var(--color-achromatic-zinc-300); /* color/stroke&line/stroke - button */
+  --color-button-blue-default: var(--color-blue-blue-600); /* color/button/blue-default */
+  --color-button-blue-hover: var(--color-blue-blue-500); /* color/button/blue-hover */
+  --color-button-blue-click: var(--color-blue-blue-900); /* color/button/blue-click */
   --color-blue-blue-500: #3071ff; /* color/blue/blue 500 */
-  --color-button-zinc-default: var(--color-achromatic-white); /* color/botton/zinc-default */
-  --color-button-zinc-click: var(--color-achromatic-zinc-300); /* color/botton/zinc-click */
+  --color-button-zinc-default: var(--color-achromatic-white); /* color/button/zinc-default */
+  --color-button-zinc-click: var(--color-achromatic-zinc-300); /* color/button/zinc-click */
   --color-blue-blue-400: #6ba3ff; /* color/blue/blue 400 */
   --color-text-heavy: var(--color-blue-blue-900); /* color/text/heavy */
-  --color-button-touch: var(--color-achromatic-zinc-100); /* color/botton/touch */
-  --color-border-light: var(--color-achromatic-zinc-100); /* color/border/light */
+  --color-button-touch: var(--color-achromatic-zinc-100); /* color/button/touch */
+  --color-stroke-line-divider: var(--color-achromatic-zinc-200); /* color/stroke&line/divider — VariableID:639:9532 */
+  --color-stroke-line-light: var(--color-achromatic-zinc-100); /* color/stroke&line/light */
   --color-fill-light: var(--color-blue-blue-300); /* color/fill/light */
   --color-fill-medium: var(--color-blue-blue-400); /* color/fill/medium */
   --color-text-tertiary: var(--color-achromatic-zinc-300); /* color/text/tertiary */
@@ -53,6 +55,8 @@
   --unbound-badge-star: #5c7dff; /* Figma unbound star paint; not substituted into existing artwork. */
   --unbound-badge-export-detail: #65656b; /* Preserve the current exported grey badge details pending design binding. */
   --unbound-shadow-color: #000000;
+  --shadow-s: 0 4px 10px 0 rgb(0 0 0 / 10%); /* Figma Effect Style: Shadow S */
+  --shadow-s-text: 0 4px 10px rgb(0 0 0 / 10%); /* Figma Shadow S for text. */
   --unbound-legacy-border: #b9bece;
   --unbound-legacy-selected: #f1ede9;
   --unbound-legacy-nav-hover: #0029cc;

@@ -129,32 +129,23 @@ if (clientWall) {
     clientWall.classList.remove('is-entrance-pending');
   }
 
-  function animateClient(element, delay, distance, duration, restoreColor = true, easing = 'cubic-bezier(.22, 1, .36, 1)') {
-    const frames = distance > 0
-      ? [{ translate: `0 ${distance}px`, opacity: 0 }, { translate: '0 0', opacity: 1 }]
-      : [{ opacity: 0 }, { opacity: 1 }];
-    const entrance = element.animate(frames,
-      { duration, delay, easing, fill: 'both' });
-    // Filtering the wrapper preserves the SVG colors and the image's hover effect.
-    const color = restoreColor ? element.animate([
-      { filter: 'brightness(0)' },
-      { filter: 'brightness(1)' },
-    ], { duration: 1400, delay: delay + duration, easing: 'ease-out', fill: 'both' }) : null;
-    [entrance, color].filter(Boolean).forEach(animation => {
-      animations.add(animation);
-      animation.onfinish = () => {
-        animations.delete(animation);
-        animation.cancel();
-      };
-    });
+  function animateClient(element, delay) {
+    const entrance = element.animate([
+      { translate: '0 40px', opacity: 0 },
+      { translate: '0 0', opacity: 1 },
+    ], { duration: 650, delay, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'both' });
+    animations.add(entrance);
+    entrance.onfinish = () => {
+      animations.delete(entrance);
+      entrance.cancel();
+    };
   }
 
   function playClients() {
     showClients();
-    const logoDuration = 650;
     const logoStagger = 60;
     const entranceItems = animatedQuotesViewport.matches ? [...logos, ...testimonials] : logos;
-    entranceItems.forEach((item, index) => animateClient(item, index * logoStagger, 40, logoDuration));
+    entranceItems.forEach((item, index) => animateClient(item, index * logoStagger));
   }
 
   function updateClientEntrance() {
@@ -251,7 +242,10 @@ document.querySelectorAll('.edition-card').forEach(card => {
 // Replay only on downward approaches. Reset invisibly once the grid is below the viewport.
 document.querySelectorAll('.editions-grid, [data-edition-entrance]').forEach(editionsGrid => {
   const entranceSection = editionsGrid.closest('section');
-  const entrances = [...editionsGrid.querySelectorAll('.edition-card, .cloud-plan-card, .cloud-approach-card')].map(card => {
+  const hasNestedItems = !!editionsGrid.querySelector('[data-edition-item]');
+  const sequential = editionsGrid.dataset.editionEntrance === 'sequence';
+  const sequenceGap = 240;
+  const entrances = [...editionsGrid.querySelectorAll('.edition-card, .cloud-plan-card, .cloud-approach-card, [data-edition-item]')].map(card => {
     const wrapper = document.createElement('div');
     wrapper.className = 'edition-reveal';
     card.before(wrapper);
@@ -262,6 +256,7 @@ document.querySelectorAll('.editions-grid, [data-edition-entrance]').forEach(edi
   const entranceReducedMotion = SiteLayout.matchMedia('(prefers-reduced-motion: reduce)');
   const animations = new Map();
   const mobileArmed = new Set();
+  let nextMobileStart = 0;
   let armed = false;
   let previousScroll = window.scrollY;
   let framePending = false;
@@ -321,8 +316,14 @@ document.querySelectorAll('.editions-grid, [data-edition-entrance]').forEach(edi
     }
     const bounds = editionsGrid.getBoundingClientRect();
     if (!desktopMode) {
+      // Keep stacked groups in reading order even during a fast swipe.
+      if (bounds.top >= window.innerHeight) nextMobileStart = 0;
+      const now = performance.now();
       // Layout offsets stay fixed while an individual wrapper animates down/up.
-      const firstOffset = entrances[0]?.offsetTop || 0;
+      // The Cloud pricing hero puts Sandbox last on narrow screens.
+      const firstOffset = editionsGrid.classList.contains('pricing-grid')
+        ? Math.min(...entrances.map(card => card.offsetTop))
+        : entrances[0]?.offsetTop || 0;
       entrances.forEach(wrapper => {
         const top = bounds.top + wrapper.offsetTop - firstOffset;
         const bottom = top + wrapper.offsetHeight;
@@ -337,7 +338,9 @@ document.querySelectorAll('.editions-grid, [data-edition-entrance]').forEach(edi
           showCard(wrapper);
         } else if (mobileArmed.has(wrapper) && movingDown && top <= window.innerHeight * .9) {
           mobileArmed.delete(wrapper);
-          animateCard(wrapper);
+          const delay = sequential ? Math.max(0, nextMobileStart - now) : 0;
+          animateCard(wrapper, delay);
+          if (sequential) nextMobileStart = now + delay + sequenceGap;
         }
       });
       return;
@@ -353,12 +356,17 @@ document.querySelectorAll('.editions-grid, [data-edition-entrance]').forEach(edi
     } else if (sectionBounds.bottom <= 0) {
       armed = false;
       showCards();
-    } else if (armed && movingDown && visibleHeight >= sectionBounds.height * .5) {
+    } else if (armed && movingDown && (visibleHeight >= sectionBounds.height * .5 ||
+        (hasNestedItems && (visibleHeight >= window.innerHeight || bounds.top <= window.innerHeight * .5)))) {
       armed = false;
       showCards();
-      [0, 2, 1].forEach((index, order) => {
-        if (entrances[index]) animateCard(entrances[index], order * 90);
-      });
+      if (sequential) {
+        entrances.forEach((wrapper, index) => animateCard(wrapper, index * sequenceGap));
+      } else {
+        [0, 2, 1].forEach((index, order) => {
+          if (entrances[index]) animateCard(entrances[index], order * 90);
+        });
+      }
     }
   }
 

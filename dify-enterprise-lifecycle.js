@@ -1,7 +1,12 @@
 // Move a fixed-length color ramp along the rounded rectangle's arc length.
-(() => {
+(function startLifecycleRing() {
   const ring = document.querySelector('.enterprise-lifecycle-ring');
   if (!ring) return;
+  const desktop = SiteLayout.matchMedia('(min-width:1024px)');
+  if (!desktop.matches) {
+    desktop.addEventListener('change', startLifecycleRing, { once: true });
+    return;
+  }
   const ns = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(ns, 'svg');
   svg.setAttribute('aria-hidden', 'true');
