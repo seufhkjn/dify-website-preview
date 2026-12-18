@@ -31,7 +31,7 @@ function selectTabletCategory(label, reset = false) {
     button.classList.remove('is-flashing');
     const selected = name === label && ['Products', 'Solutions', 'Company'].includes(label);
     button.classList.toggle('is-selected', selected);
-    button.setAttribute('aria-pressed', String(selected));
+    if (!button.href) button.setAttribute('aria-pressed', String(selected));
   }
   tabletItems.replaceChildren();
   const source = document.getElementById(`${label.toLowerCase()}-menu`);
@@ -69,13 +69,15 @@ function selectTabletCategory(label, reset = false) {
   tabletRightBar.scrollTop = 0;
 }
 for (const label of ['Products', 'Solutions', 'Docs', 'Pricing', 'Company']) {
-  const button = document.createElement('button');
-  button.type = 'button';
+  const href = label === 'Pricing' && siteHeader.querySelector('.nav-link[href="pricing.html"]')?.href;
+  const button = document.createElement(href ? 'a' : 'button');
+  if (href) button.href = href;
+  else button.type = 'button';
   button.className = 'tablet-menu-tab';
   button.textContent = label;
-  button.addEventListener('click', () => {
+  if (!href) button.addEventListener('click', () => {
     selectTabletCategory(label);
-    if (label === 'Docs' || label === 'Pricing') retainTabletItemFeedback(button);
+    if (label === 'Docs') retainTabletItemFeedback(button);
   });
   tabletMenuButtons.set(label, button);
   tabletTabs.append(button);

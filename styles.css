@@ -31,6 +31,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   align-items:center;
   justify-content:center;
   min-height:var(--button-height-l);
+  min-inline-size:max-content;
+  white-space:nowrap;
   padding:12px;
   border:0;
   border-radius:var(--button-radius-m);
@@ -47,7 +49,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   transition: background-color var(--button-color-duration) ease, color var(--button-color-duration) ease, box-shadow var(--button-color-duration) ease;
 }
 .site-button--fill { width: 100%; }
-.site-button--zinc { background: var(--color-button-zinc-default); color: var(--color-text-secondary); box-shadow: inset 0 0 0 1px var(--color-border-heavy); }
+.site-button--zinc { background: var(--color-button-zinc-default); color: var(--color-text-secondary); box-shadow: inset 0 0 0 1px var(--color-stroke-line-stroke-button); }
 @media (hover: hover) {
   .site-button:hover { background-color: var(--color-button-blue-hover); }
   .site-button--zinc:hover { background-color: var(--color-button-zinc-default); color: var(--color-text-primary); }
@@ -62,12 +64,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .site-button--ghost, .site-button--ghost:hover {
   background: transparent;
   color: var(--color-text-on-strong);
-  box-shadow: inset 0 0 0 1px var(--color-border-default);
+  box-shadow: inset 0 0 0 1px var(--color-stroke-line-stroke-card);
 }
 .site-button--ghost:active:not([data-press-managed]), .site-button--ghost.is-pressed {
   background: transparent;
   color: var(--color-text-light);
-  box-shadow: inset 0 0 0 1px var(--color-border-strong);
+  box-shadow: inset 0 0 0 1px var(--color-stroke-line-stroke-hover);
   transition-duration: 0s;
 }
 a, button { -webkit-tap-highlight-color: transparent; }
@@ -106,7 +108,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .navigation-content.is-open { display: flex; flex-direction: column; align-items: stretch; }
   .main-menu { padding: 0; margin: 0; flex-direction: column; align-items: stretch; gap: 4px; }
   .nav-link { justify-content: flex-start; height: 44px; font-size: 16px; }
-  .utilities { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--unbound-legacy-language-border); justify-content: space-between; gap: 16px; }
+  .utilities { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--color-stroke-line-divider); justify-content: space-between; gap: 16px; }
   .account-links { flex-wrap: wrap; gap: 16px; font-size: 12px; }
   .get-started { height: 36px; padding: 0 12px; }
   .language-options { top: auto; bottom: calc(100% + 12px); }

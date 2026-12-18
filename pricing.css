@@ -1,0 +1,277 @@
+/* Pricing 704:5678, 723:7633 and 723:6844. Cards and billing controls share dify-cloud.css. */
+.pricing-page {
+  --pricing-line: 1px solid var(--color-stroke-line-divider);
+  --pricing-content-width: 1140px;
+}
+.pricing-page :is(.pricing-hero, .pricing-comparison, .pricing-faq) {
+  padding-block: var(--layout-section-padding-top) var(--layout-section-padding-bottom);
+}
+.pricing-page :is(.pricing-hero, .pricing-comparison, .pricing-faq) > .container {
+  max-width: var(--pricing-content-width);
+  gap: 48px;
+}
+.pricing-page :is(.pricing-hero, .pricing-comparison) > .container { padding-inline: 0; }
+.pricing-hero { position: relative; min-height: var(--viewport-height, 100dvh); overflow: clip; }
+.pricing-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .4; }
+.pricing-cloud .pricing-art { transform: scaleX(-1); opacity: .34; }
+.pricing-hero > .container { position: relative; padding-top: 64px; }
+.pricing-hero .container > header { display: flex; align-items: end; gap: 24px; }
+.pricing-title { display: flex; flex: 1; flex-direction: column; gap: 20px; }
+.pricing-title .text-body-m { max-width: 600px; }
+.pricing-hero .cloud-billing-controls { align-self: end; }
+.pricing-heading {
+  font-size: var(--text-heading-s-font-size);
+  line-height: var(--text-heading-s-line-height);
+  letter-spacing: var(--text-heading-s-letter-spacing);
+  font-weight: var(--text-heading-s-font-weight);
+}
+.pricing-title span, .pricing-page h2 span, .pricing-link, .pricing-notice a, .faq-contact a,
+.pricing-faq details[open] summary { color: var(--color-text-high-light); }
+.pricing-link:hover, .pricing-notice a:hover, .faq-contact a:hover { text-decoration: underline; }
+.pricing-grid { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pricing-cloud .pricing-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pricing-page .cloud-plan-card {
+  /* The shared card's 1px border sits inside Figma's 24px / 32px insets. */
+  padding: 23px 31px;
+  min-height: 780px;
+  --effect-background-blur: 14px;
+  -webkit-backdrop-filter: blur(calc(var(--effect-background-blur) / 2));
+  backdrop-filter: blur(calc(var(--effect-background-blur) / 2));
+}
+.pricing-page .hosted-card { gap: 32px; min-height: 850px; }
+.hosted-card .cloud-plan-header { height: 128px; }
+.hosted-card .cloud-plan-header p { font-size: var(--text-body-s-font-size); line-height: var(--text-body-s-line-height); }
+.hosted-features { display: flex; flex-direction: column; gap: 12px; }
+
+/* Both groups share the same header and plan row heights when copy wraps. */
+.pricing-overview .pricing-hero {
+  background: linear-gradient(var(--color-fill-light), var(--color-fill-gray) 42%, var(--color-bg-secondary));
+}
+.pricing-overview .pricing-hero > .container { padding-top: 200px; gap: 64px; }
+.pricing-overview .pricing-title { gap: 32px; }
+.pricing-groups { display: grid; grid-template-columns: minmax(0, 1fr) 33.333333%; gap: 8px; }
+.pricing-group {
+  position: relative;
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  min-width: 0;
+  background: var(--color-fill-glass);
+  border-radius: 16px;
+}
+.pricing-group::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--color-fill-default);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.pricing-group > header { min-height: 143px; padding: 20px 8px 0; }
+.pricing-group > header > :first-child { padding: 0 8px 0 56px; }
+.group-heading { display: flex; gap: 12px; min-height: 69px; align-items: end; margin-bottom: 8px; }
+.group-heading .text-body-s { color: var(--color-text-secondary); margin-top: 5px; }
+.pricing-group .cloud-billing-controls { flex: none; width: 200px; }
+.pricing-group .cloud-billing-toggle button { padding-inline: 12px; }
+.pricing-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--color-bg-secondary);
+}
+.pricing-group .pricing-notice { min-height: 46px; }
+.pricing-group .pricing-notice::before { content: ""; flex: 0 0 16px; height: 16px; background: url("assets/pricing/notice.svg") center no-repeat; }
+.pricing-group .pricing-grid { grid-row: span 2; grid-template-rows: subgrid; padding-inline: 8px; }
+.pricing-group-cloud .pricing-grid > :last-child { grid-column: 1 / -1; }
+.pricing-group-cloud .cloud-plan-card { background: var(--color-fill-default); }
+.pricing-group-cloud .cloud-plan-card:has([data-billing-unit]) { background: var(--color-bg-primary); }
+.pricing-group-hosted .pricing-grid { grid-template-columns: minmax(0, 1fr); }
+.pricing-group .hosted-card { min-height: 780px; gap: 17.5px; background: var(--color-fill-default); }
+.pricing-group .hosted-enterprise { background: linear-gradient(var(--color-fill-light), var(--color-fill-default)); }
+.pricing-link { display: grid; place-items: center; min-height: 86px; }
+
+/* Keep the native table semantics and contain horizontal scrolling to this region. */
+.pricing-page .section-header p, .pricing-notes > p, .pricing-faq .faq-contact { color: var(--color-text-secondary); }
+.pricing-cloud .pricing-comparison > .container { gap: 24px; }
+.pricing-enterprise .pricing-comparison > .container { gap: 64px; }
+.pricing-notes { display: grid; gap: 16px; }
+.pricing-scroll { overflow: auto; border-radius: 16px; border: var(--pricing-line); }
+.pricing-scroll table { table-layout: fixed; border-spacing: 0; color: var(--color-text-secondary); white-space: normal; }
+.compare-hint { display: none; }
+.pricing-scroll .feature-column { width: 40%; }
+.pricing-enterprise .feature-column { width: 50%; }
+.pricing-scroll th { font-weight: inherit; text-align: left; }
+.pricing-scroll tr > * + * { border-left: var(--pricing-line); }
+.pricing-scroll thead, .pricing-scroll [scope="rowgroup"] { background: var(--color-fill-gray); }
+.pricing-scroll thead th { vertical-align: top; padding: 16px; height: 196px; }
+.pricing-enterprise thead th { padding-inline: 24px; }
+.pricing-scroll thead div { display: grid; gap: 8px; }
+.pricing-scroll thead .text-heading-l, .pricing-scroll tbody th { color: var(--color-text-primary); }
+.pricing-scroll tbody :is(th,td) { border-top: var(--pricing-line); height: 48px; padding: 7px 8px; }
+.pricing-scroll tbody th { padding-inline: 24px; }
+.pricing-scroll tbody [scope="rowgroup"] { font-weight: var(--text-heading-s-font-weight); }
+.pricing-scroll [scope="row"] div { position: relative; padding-right: 22px; }
+.pricing-scroll small { display: block; color: var(--color-text-secondary); }
+.pricing-scroll .cloud-feature-info { top: 50%; transform: translateY(-50%); }
+.pricing-scroll tbody td { text-align: center; }
+/* The exported Figma icons are centered within full cells. Leave borders to the responsive table. */
+.plan-yes, .plan-no { display: block; margin: auto; width: 24px; height: 24px; background: center no-repeat; }
+.plan-yes { background-image: url("assets/pricing/included.svg"); }
+.plan-no { background-image: url("assets/pricing/unavailable.svg"); }
+
+/* Keep the FAQ content as wide as the comparison, with the gutters outside that width. */
+.pricing-faq { padding-inline: 0; }
+@media (min-width: 1188px) {
+  .pricing-page .pricing-faq > .container {
+    max-width: calc(var(--pricing-content-width) + 2 * var(--layout-container-padding-horizontal));
+    padding-inline: min(var(--layout-container-padding-horizontal), (100% - var(--pricing-content-width)) / 2);
+  }
+}
+/* Only the divider and expanded answer background extend beyond the text edges. */
+.faq-list { --faq-overhang: 24px; --faq-padding: 24px; }
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .faq-list { --faq-overhang: 16px; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .faq-list { --faq-overhang: 12px; }
+}
+.pricing-faq details {
+  position: relative;
+  --faq-grow: 200ms;
+  --faq-fade: 140ms;
+}
+/* Match the Text Card sweep, following the bottom edge as the answer opens. */
+.pricing-faq details::before {
+  content: "";
+  position: absolute;
+  inset: auto calc(-1 * var(--faq-overhang)) 0;
+  z-index: 1;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg,
+    var(--color-stroke-line-stroke-hover) 42%,
+    var(--color-stroke-line-divider) 58%) 100% 0 / 240% 1px no-repeat;
+}
+.pricing-faq details[open]::before {
+  background-position: 0% 0;
+  transition: background-position calc(var(--faq-grow) + var(--faq-fade)) cubic-bezier(.32, .07, .26, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pricing-faq details::before, .pricing-faq details[open]::before { transition: none; }
+}
+.pricing-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 24px; cursor: pointer; list-style: none; }
+.pricing-faq summary::-webkit-details-marker { display: none; }
+.pricing-faq summary::after { content: "+"; flex: 0 0 16px; text-align: center; color: var(--color-text-secondary); font-weight: 400; }
+.pricing-faq details[open] summary::after { content: "−"; color: inherit; }
+.pricing-faq details[open] summary span { color: var(--color-text-primary); }
+.pricing-faq summary span, .faq-answer p { max-width: 800px; }
+.faq-answer { position: relative; isolation: isolate; min-height: 0; color: var(--color-text-primary); }
+.faq-answer::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1 * var(--faq-overhang));
+  z-index: -1;
+  background: var(--color-bg-secondary);
+  pointer-events: none;
+}
+.faq-answer p { white-space: pre-line; }
+.faq-answer p:first-child { padding-top: var(--faq-padding); }
+.faq-answer p:last-child { padding-bottom: var(--faq-padding); }
+/* The grid tracks the natural answer height, including wrapping and multiple paragraphs. */
+@supports selector(details::details-content) {
+  @media (prefers-reduced-motion: no-preference) {
+    .pricing-faq details::details-content {
+      /* Animate only when opening. Closing restores the collapsed state immediately. */
+      content-visibility: visible;
+      visibility: hidden;
+      display: grid;
+      grid-template-rows: 0fr;
+      overflow: clip;
+      margin-inline: calc(-1 * var(--faq-overhang));
+      padding-inline: var(--faq-overhang);
+      background: var(--color-bg-secondary);
+    }
+    .pricing-faq details[open]::details-content {
+      visibility: visible;
+      grid-template-rows: 1fr;
+      transition: grid-template-rows var(--faq-grow) cubic-bezier(.32, .07, .26, 1);
+    }
+    .faq-answer::before { content: none; }
+    .faq-answer { opacity: 0; }
+    .pricing-faq details[open] .faq-answer {
+      opacity: 1;
+      transition: opacity var(--faq-fade) ease-in-out var(--faq-grow);
+    }
+  }
+}
+.faq-contact { padding-top: 36px; }
+@media (hover: hover) {
+  .pricing-faq summary:hover { color: var(--color-text-high-light); }
+}
+@media (max-width: 1187px) {
+  .pricing-page :is(.pricing-hero, .pricing-comparison, .pricing-faq) > .container { padding-inline: 24px; }
+  .pricing-page .cloud-plan-card { padding-inline: 23px; }
+  .pricing-scroll thead .text-heading-l { font-size: var(--heading-m); line-height: var(--heading-m-line); }
+  .pricing-group > header > :first-child { padding-left: 24px; }
+}
+@media (min-width: 1024px) and (max-width: 1187px) {
+  .pricing-cloud .cloud-billing-controls { width: 32%; }
+  .pricing-page .cloud-plan-card:not(.hosted-card) .cloud-plan-header { height: 72px; }
+  .pricing-group .hosted-card .cloud-plan-header { height: 142px; }
+}
+@media (max-width: 1023px) {
+  .pricing-hero { min-height: calc(var(--viewport-height, 100dvh) - var(--navigation-height)); }
+  .pricing-page :is(.pricing-hero, .pricing-comparison, .pricing-faq) > .container { gap: 32px; }
+  .pricing-page .pricing-hero > .container { padding-top: 48px; }
+  .pricing-hero .container > header { flex-direction: column; align-items: stretch; gap: 48px; }
+  .pricing-hero .cloud-billing-controls { align-self: center; }
+  .pricing-page .pricing-grid, .pricing-groups, .pricing-group { grid-template: auto / minmax(0, 1fr); grid-row: auto; gap: 24px; }
+  .pricing-group { gap: 12px; }
+  .pricing-group > header { min-height: 0; }
+  .pricing-group > header > :first-child { padding-inline: 16px; }
+  .pricing-group .cloud-billing-controls { align-self: end; }
+  .pricing-page .cloud-plan-card, .pricing-page .hosted-card .cloud-plan-header { min-height: 0; height: auto; }
+  .pricing-page .hosted-card { gap: 24px; }
+  .hosted-features { margin-top: 8px; gap: 16px; }
+  .hosted-features .cloud-plan-features { margin: 0; }
+  .pricing-link { min-height: 56px; }
+  .pricing-cloud .pricing-grid > :first-child { order: 1; }
+  .pricing-scroll table { min-width: 800px; }
+  .pricing-enterprise .pricing-scroll table { min-width: 640px; }
+  .pricing-scroll .feature-column { width: 30%; }
+  .pricing-scroll th, .pricing-scroll thead td { position: sticky; left: 0; z-index: 1; }
+  .pricing-scroll [scope="row"] { background: var(--color-bg-primary); }
+  .pricing-scroll thead td { background: var(--color-fill-gray); }
+  .pricing-scroll thead th { position: static; height: auto; }
+  .pricing-scroll tbody th, .pricing-scroll thead th { padding-inline: 12px; }
+  .pricing-scroll tbody [scope="rowgroup"] { position: static; }
+  .pricing-scroll [scope="rowgroup"] span { position: sticky; left: 12px; display: block; width: fit-content; }
+  .pricing-scroll [scope="row"], .pricing-scroll thead td { box-shadow: 1px 0 var(--color-stroke-line-divider); }
+  .pricing-scroll thead .text-heading-l { font-size: var(--text-heading-s-font-size); line-height: var(--text-heading-s-line-height); }
+}
+@media (max-width: 767px) {
+  .pricing-page .pricing-hero > .container { padding-top: 32px; }
+  .pricing-overview .pricing-title { gap: 16px; }
+  .group-heading { flex-direction: column; align-items: start; gap: 36px; margin-bottom: 16px; }
+  .pricing-group .cloud-billing-controls { align-self: center; }
+  .pricing-page .hosted-card { gap: 16px; }
+  .hosted-features { margin-top: 16px; }
+  .pricing-scroll { scroll-snap-type: x proximity; scroll-padding-inline-start: 154px; }
+  .pricing-scroll thead th { scroll-snap-align: start; }
+  .pricing-page .pricing-scroll table { min-width: 664px; }
+  .pricing-enterprise .pricing-scroll table { min-width: 494px; }
+  .pricing-scroll .feature-column { width: 154px; }
+  .pricing-scroll :is(th,td) { overflow-wrap: anywhere; }
+  .faq-list { --faq-overhang: 8px; --faq-padding: 20px; }
+  .pricing-faq summary { padding-block: 20px; }
+  .faq-contact { padding-top: 24px; }
+}
+
+/* On phones, snap to one full plan alongside the pinned 154px feature column. */
+@media (max-width: 543px) {
+  .compare-hint { display: block; padding-inline: 12px; text-align: left; }
+  .pricing-cloud .pricing-scroll table { min-width: calc(300% - 308px); }
+  .pricing-enterprise .pricing-scroll table { min-width: calc(200% - 154px); }
+}

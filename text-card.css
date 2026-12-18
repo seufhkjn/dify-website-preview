@@ -1,0 +1,59 @@
+/* Separate controls keep changes to one family local. Both retain the
+   existing web divider until a page explicitly requests the borderless style. */
+.text-card { /* 541:3517 */
+  --card-inset: 16px;
+  --card-rule: var(--color-stroke-line-divider);
+}
+.feature-card { /* 786:7978 */
+  --card-inset: 16px;
+  --card-rule: var(--color-stroke-line-divider);
+}
+/* Shared motion and hit area.
+   The stationary parent owns the hit area and any scroll/entrance transforms. */
+:is(.text-card, .feature-card) {
+  position: relative;
+  padding-top: calc(1px + var(--card-inset));
+  --card-offset: 0px;
+  --card-lift: 260ms cubic-bezier(.3, 0, .25, 1);
+  --card-line-position: 100%;
+  --card-sweep: 380ms ease-in-out;
+  --card-sweep-in: 640ms cubic-bezier(.32, .07, .26, 1);
+}
+:is(.text-card, .feature-card) > *, :is(.text-card, .feature-card)::before {
+  translate: 0 var(--card-offset);
+  transition: translate var(--card-lift);
+}
+:is(.text-card, .feature-card)::before {
+  content: "";
+  position: absolute;
+  inset: 0 var(--card-line-inset, 0px) auto;
+  /* Include the transparent space above the heading in the raised hit area. */
+  height: calc(1px + var(--card-inset));
+  background: linear-gradient(90deg,
+    var(--color-stroke-line-stroke-hover) 42%,
+    var(--card-rule) 58%) var(--card-line-position) 0 / 240% 1px no-repeat;
+  transition: translate var(--card-lift), background-position var(--card-sweep);
+}
+.text-card--borderless { padding-top: 0; }
+.text-card--borderless::before { content: none; }
+@media (hover: hover) and (pointer: fine) {
+  :is(.text-card, .feature-card):not(.text-card--animated):is(:hover, :focus-visible),
+  .text-card--hover-after-entrance:not(.is-card-pending, .is-card-entering):is(:hover, :focus-visible) {
+    --card-offset: -16px;
+    --card-lift: 360ms cubic-bezier(.22, 1, .36, 1);
+    --card-line-position: 0%;
+    --card-sweep: var(--card-sweep-in);
+  }
+}
+/* The existing scroll, carousel or entrance controller owns the card's motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .text-card--animated.is-card-ready.is-active,
+  .is-active > .text-card--animated.is-card-ready,
+  .text-card--animated.is-card-entering {
+    --card-line-position: 0%;
+    --card-sweep: var(--card-sweep-in) var(--card-entrance-delay, 0ms);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.text-card, .feature-card) > *, :is(.text-card, .feature-card)::before { translate: none; transition: none; }
+}

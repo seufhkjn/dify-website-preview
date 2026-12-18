@@ -12,7 +12,7 @@
     top: 50%;
     transform: translate(-50%, -50%);
   }
-  .site-header.tablet-menu-open { box-shadow: inset 0 -1px var(--color-border-light); }
+  .site-header.tablet-menu-open { box-shadow: inset 0 -1px var(--color-stroke-line-divider); }
   .site-header .navigation-content { display: none; }
   .tablet-mega-menu {
     z-index: 1;
@@ -41,7 +41,7 @@
     padding: 48px 12px;
     overflow: auto;
     min-height: 0;
-    box-shadow: inset -1px 0 var(--color-border-light);
+    box-shadow: inset -1px 0 var(--color-stroke-line-divider);
   }
   .tablet-menu-tabs { display:flex; flex:1 0 auto; flex-direction:column; gap: 24px; }
   .tablet-menu-tab {

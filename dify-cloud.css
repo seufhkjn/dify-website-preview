@@ -5,7 +5,7 @@
 .cloud-pricing-art { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; }
 .cloud-pricing-container { position:relative; max-width:1140px; padding:64px 0; gap:48px; }
 .cloud-billing-controls { position:relative; width:388px; max-width:100%; align-self:center; }
-.cloud-billing-savings { position:absolute; width:max-content; right:10px; bottom:calc(100% + 8px); margin:0; font-family:"Caveat",cursive; font-weight:700; font-size:24px; line-height:17px; letter-spacing:-.024em; white-space:nowrap; color:var(--color-text-high-light); -webkit-text-stroke:2px var(--color-text-on-strong); paint-order:stroke fill; text-shadow:0 4px 4px rgb(0 0 0 / .1); }
+.cloud-billing-savings { position:absolute; width:max-content; right:10px; bottom:calc(100% + 8px); margin:0; font-family:"Caveat",cursive; font-weight:700; font-size:24px; line-height:17px; letter-spacing:-.024em; white-space:nowrap; color:var(--color-text-high-light); -webkit-text-stroke:2px var(--color-text-on-strong); paint-order:stroke fill; text-shadow:var(--shadow-s-text); }
 .cloud-billing-toggle { position:relative; display:flex; height:49px; padding:4px; border:1px solid var(--color-bg-primary); border-radius:100px; background:rgb(255 255 255 / .5); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
 .cloud-billing-thumb { position:absolute; top:4px; bottom:4px; left:4px; width:calc((100% - 8px) / 2); border-radius:100px; background:var(--color-bg-primary); transform:translateX(100%); transition:transform 300ms cubic-bezier(.22,1,.36,1); }
 .cloud-billing-toggle[data-period="monthly"] .cloud-billing-thumb { transform:translateX(0); }
@@ -99,11 +99,12 @@
 .cloud-benefit-list { color:var(--color-text-secondary); margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:5px; }
 .cloud-benefit-list li { position:relative; }
 .cloud-benefit-list li::before { content:""; position:absolute; left:-16px; top:calc(.5lh - 2px); width:4px; height:4px; border-radius:50%; background:currentColor; }
-/* Both sections derive the right-hand text edge from the same desktop columns. */
+/* Benefits and capabilities share the desktop heading alignment. */
 @media (min-width:1024px) {
   .cloud-page { --cloud-visual-column:600px; --cloud-column-gap:48px; --cloud-copy-width:360px; }
-  .cloud-intro-container { display:grid; grid-template-columns:var(--cloud-visual-column) minmax(0,1fr); gap:var(--cloud-column-gap); }
-  .cloud-benefits { width:100%; max-width:var(--cloud-copy-width); }
+  .cloud-intro-container { flex-direction:column; gap:48px; padding-bottom:48px; }
+  .cloud-benefits { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); flex:none; width:100%; align-items:start; }
+  .cloud-benefits-note { display:none; }
   .cloud-benefit .text-heading-m { font-size:var(--text-body-m-font-size); line-height:var(--text-body-m-line-height); font-weight:var(--text-body-m-font-weight); }
   .cloud-benefit-list { font-size:var(--text-body-s-font-size); line-height:var(--text-body-s-line-height); font-weight:var(--text-body-s-font-weight); }
   .cloud-capabilities { --capability-image-l:var(--cloud-visual-column); --capability-gap-l:var(--cloud-column-gap); }
@@ -150,7 +151,6 @@
 @media (max-width:767px) {
   .cloud-hero { padding-block:48px; }
   .cloud-hero > .cloud-hero-container { padding-inline:32px; }
-  .cloud-hero .cloud-hero-art { right:0; }
   .cloud-hero .text-display-xl br { display:none; }
   .cloud-hero-actions { flex-direction:column; }
   .cloud-hero-actions .site-button { width:100%; padding-block:0; }
@@ -169,7 +169,7 @@
 .cloud-approach-copy { display:flex; flex-direction:column; gap:14px; min-width:0; }
 .cloud-approach-copy h3 { font-size:var(--text-body-m-font-size); line-height:var(--text-body-m-line-height); font-weight:var(--text-body-m-font-weight); color:var(--color-text-primary); }
 .cloud-approach-copy ul { list-style:none; padding:0; margin:0; font-size:var(--text-body-s-font-size); line-height:var(--text-body-s-line-height); font-weight:var(--text-body-s-font-weight); color:var(--color-text-secondary); }
-.cloud-approach-slot { position:relative; width:100%; min-width:0; border-radius:16px; box-shadow:0 4px 4px rgb(0 0 0 / .1); }
+.cloud-approach-slot { position:relative; width:100%; min-width:0; border-radius:16px; box-shadow:var(--shadow-s); }
 .cloud-approach-slot img { display:block; width:100%; height:auto; aspect-ratio:480 / 420; border-radius:inherit; }
 @media (max-width:767px) {
   .cloud-approach-slot { max-width:240px; align-self:center; }
@@ -190,7 +190,7 @@
   .cloud-approach-cards { display:none; }
   .cloud-approaches-stage { display:grid; grid-template-columns:var(--cloud-visual-column) minmax(0,1fr); gap:var(--cloud-column-gap); width:100%; }
   .cloud-approaches-stack { position:relative; height:470px; overflow:visible; margin-left:-8px; padding-left:8px; }
-  .cloud-approaches-box { position:absolute; width:480px; height:420px; max-width:none; left:8px; top:0; border-radius:16px; box-shadow:0 4px 4px rgb(0 0 0 / .1); will-change:transform,opacity; }
+  .cloud-approaches-box { position:absolute; width:480px; height:420px; max-width:none; left:8px; top:0; border-radius:16px; box-shadow:var(--shadow-s); will-change:transform,opacity; }
   .cloud-approaches-box > img { display:block; width:100%; height:100%; border-radius:inherit; clip-path:inset(0 round 16px); filter:blur(0px); }
   .cloud-approaches-mask { position:absolute; inset:0; border-radius:inherit; background:var(--color-achromatic-black); opacity:0; pointer-events:none; will-change:opacity; }
   .cloud-approaches-box:nth-child(2) { left:38px; top:20px; }
@@ -207,7 +207,7 @@
   .cloud-approaches.is-scroll-ready > .cloud-approaches-container { position:sticky; top:var(--approaches-sticky-top,24px); }
 }
 
-/* Cloud CTA: Figma 423:2203; shared responsive mountain layout and button. */
+/* Cloud CTA: Figma 770:7897; shared responsive mountain layout and button. */
 .cloud-cta .cta-actions { gap:0; }
 .cloud-cta .cta-actions .site-button { width:100%; }
 @media (min-width:1024px) {
@@ -372,15 +372,14 @@
 
 /* Cloud desktop content between Hero and Pricing. */
 @media (min-width:1024px) {
-  .cloud-page :is(.cloud-intro,.cloud-approaches,.cloud-marketplace) > .container { max-width:1280px; }
+  .cloud-page :is(.cloud-intro,.cloud-capabilities,.cloud-approaches,.cloud-marketplace) > .container { max-width:1280px; }
 }
 
 /* Preserve designed element widths and distribute remaining space between columns. */
 @media (min-width:1024px) {
-  .cloud-page .cloud-intro-container,
   .cloud-page .cloud-approaches-stage,
   .cloud-page .cloud-marketplace-row {
-    grid-template-columns:minmax(0,var(--cloud-visual-column)) minmax(0,var(--cloud-copy-width));
+    grid-template-columns:var(--cloud-visual-column) minmax(0,var(--cloud-copy-width));
     justify-content:space-between;
   }
   .cloud-page .cloud-capabilities .capability-panel { justify-content:space-between; }
@@ -422,7 +421,6 @@
 }
 
 /* Benefits / 592:9047: bordered Text Cards and a trailing note. */
-.cloud-page .cloud-intro .cloud-benefit { border-top:1px solid var(--color-stroke-line-divider); padding-top:16px; gap:12px; }
 .cloud-page .cloud-intro .cloud-benefit > h3 {
   font-size:var(--text-heading-s-font-size); line-height:var(--text-heading-s-line-height);
   font-weight:var(--text-heading-s-font-weight); letter-spacing:var(--text-heading-s-letter-spacing); color:var(--color-text-primary);
@@ -442,35 +440,21 @@
 
 /* Approaches / 467:2765: new desktop layout, existing motion controller. */
 @media (min-width:1024px) {
-  .cloud-page .cloud-approaches > .cloud-approaches-container { max-width:1140px; padding-left:0; padding-right:64px; }
-  .cloud-approaches-heading { padding-left:64px; }
-  .cloud-page .cloud-approaches-stage { grid-template-columns:minmax(0,560px) minmax(0,360px); }
-  .cloud-approaches-stack,.cloud-page .cloud-approaches-text { height:420px; }
+  /* Keep the artwork on its original 1140px grid, with 16px minimum clearance. */
+  .cloud-approaches-stack {
+    height:420px;
+    left:clamp(-48px, calc((100vw - 1140px) / 2 - 64px), 6px);
+  }
+  .cloud-page .cloud-approaches-text { height:auto; min-height:420px; }
   .cloud-approaches-box { width:560px; overflow:hidden; background-color:var(--color-fill-gray); background-image:radial-gradient(circle at 1px 1px,var(--color-blue-blue-300) 1px,transparent 1px); background-size:16px 16px; }
   .cloud-approaches-box > img { position:absolute; max-width:none; border-radius:0; clip-path:none; }
-  .cloud-approaches-box[data-approach-box="no-code"] > img { width:498px; height:448px; left:-9px; top:-15px; box-shadow:0 4px 4px rgb(0 0 0 / .1); }
-  .cloud-approaches-box[data-approach-box="low-code"] > img { width:356px; height:366px; left:calc(50% - 178px); top:27px; box-shadow:0 4px 4px rgb(0 0 0 / .1); }
+  .cloud-approaches-box[data-approach-box="no-code"] > img { width:498px; height:448px; left:-9px; top:-15px; box-shadow:var(--shadow-s); }
+  .cloud-approaches-box[data-approach-box="low-code"] > img { width:356px; height:366px; left:calc(50% - 178px); top:27px; box-shadow:var(--shadow-s); }
   .cloud-approaches-box[data-approach-box="code"] > img { width:397px; height:1116px; left:40px; top:18px; }
 
 }
-@media (min-width:1024px) and (max-width:1039px) {
-  /* Keep the existing 48px minimum gap even at the narrowest Laptop width. */
-  .cloud-page .cloud-approaches > .cloud-approaches-container { padding-right:48px; }
-}
-
-/* Keep the stack clear of the viewport edge while preserving the title alignment. */
 @media (min-width:1024px) {
-  .cloud-approaches { --approaches-left-inset:max(0px, calc(16px - (100vw - min(100vw, 1140px)) / 2)); }
-  .cloud-page .cloud-approaches > .cloud-approaches-container { padding-left:var(--approaches-left-inset); }
-  .cloud-approaches-heading { margin-left:calc(0px - var(--approaches-left-inset)); }
-}
-@media (min-width:1024px) and (max-width:1031px) {
-  .cloud-page .cloud-approaches > .cloud-approaches-container { padding-right:40px; }
-}
-
-@media (min-width:1024px) {
-  .cloud-page .cloud-capabilities > .container { max-width:1140px; padding-bottom:64px; }
-  .cloud-page .cloud-capabilities .capability-copy { padding-top:0; }
+  .cloud-page .cloud-capabilities > .container { padding-bottom:64px; }
   .cloud-page .cloud-capabilities .capability-copy > h3 {
     font-size:var(--text-heading-s-font-size);
     line-height:var(--text-heading-s-line-height);
